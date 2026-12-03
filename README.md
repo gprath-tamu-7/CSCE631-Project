@@ -128,8 +128,8 @@ The tests and intervals use an independent-game approximation. The two prompt co
 | `src/llm_agent.py` | Prompt construction, gateway calls, and response validation. |
 | `src/game_engine.py` | Voluntary-contribution and provision-point payoffs. |
 | `src/equilibrium.py` | Unilateral-deviation and pure-strategy Nash checks. |
-| `plot_graphs.py` | Condition summaries, confidence intervals, and figures. |
-| `analysis.py` | Fisher tests and Holm correction. |
+| `src/plot_graphs.py` | Condition summaries, confidence intervals, and figures. |
+| `src/analysis.py` | Fisher tests and Holm correction. |
 | `data/runs/` | Saved configurations, decisions, and game outcomes. |
 
 ## References
