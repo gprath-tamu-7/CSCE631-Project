@@ -23,8 +23,8 @@ Run these commands from the repository root. The offline analysis uses the saved
 py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-python plot_graphs.py
-python analysis.py
+python src/plot_graphs.py
+python src/analysis.py
 ```
 
 The project environment recorded in the report uses Python 3.13.15. The offline scripts were also verified in a separate environment with Python 3.12.16, NumPy 2.3.5, and Matplotlib 3.10.8.
