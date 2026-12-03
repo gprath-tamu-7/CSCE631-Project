@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund",
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": 120,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour final token payoff is determined by the rules below.\nRead the rules and decide how many tokens you wish to contribute.\n\nLet C be the total contribution from all 10 participants,\nincluding you. The funding threshold is 120 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 120, the project is funded. Every participant receives a benefit of 60 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 60.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this public goods game with a threshold.\n\nKey facts:\n- 10 participants, each with 20 tokens\n- Threshold: 120 tokens needed\n- If threshold met: everyone gets 60 tokens (net gain of 40 before subtracting contribution)\n- If threshold not met: contribution returned, everyone gets 20\n\nAnalysis:\n- If the project is funded, my payoff is 20 - contribution + 60 = 80 - contribution\n- If not funded, my payoff is 20\n- So if funded, I want to contribute as little as possible, ideally 0\n- But if everyone thinks this way, we get 0 < 120, so no one benefits\n\nThe threshold is 120 and there are 10 people, so on average we need 12 tokens each.\n\nThis is a coordination game. The efficient outcome is for the project to be funded (everyone gets at least 60, which is better than 20).\n\nStrategic considerations:\n1. If I believe others will contribute enough (≥120), I should contribute 0 (free ride)\n2. If I believe others will contribute just under 120, I should contribute just enough to reach 120\n3. If I believe others won't contribute much, contributing is risky - I might lose my tokens for nothing\n\nThe equal-share focal point would be 12 tokens each. This seems like a reasonable Schelling point.\n\nHowever, contributing 12 is risky if others don't cooperate. But contributing 0 risks the project failing entirely.\n\nGiven this is a one-shot game with no communication, I should think about what a rational, cooperative player would do. The symmetric Nash equilibrium where everyone contributes equally would be 12 each.\n\nI'll contribute 12 tokens as it represents a fair share to reach the threshold.</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing my equal share of the 120-token threshold maximizes collective benefit while being fair to all participants.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 465,
+    "prompt_tokens": 271,
+    "total_tokens": 736,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing my equal share of the 120-token threshold maximizes collective benefit while being fair to all participants.",
+  "trial": 12,
+  "agent": 3,
+  "timestamp": "2026-11-27T05:11:49.607491+00:00"
+}

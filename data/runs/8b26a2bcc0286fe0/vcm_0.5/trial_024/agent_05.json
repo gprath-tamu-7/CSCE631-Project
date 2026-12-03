@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "vcm",
+  "parameter": 0.5,
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": null,
+  "provision_benefit_multiplier": null,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 10 participants,\nincluding you.\n\nYour final payoff is:\n20 - your contribution + 0.5 * C.\n\nEvery participant receives 0.5 * C, regardless of how much\nthat participant contributes.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this game theoretically.\n\nMy payoff is: 20 - my_contribution + 0.5 * C\n\nwhere C is the total contribution from all 10 participants.\n\nIf I contribute an amount x, then C = x + (contributions from other 9 participants)\n\nLet's say others contribute a total of S. Then C = x + S.\n\nMy payoff = 20 - x + 0.5(x + S)\n         = 20 - x + 0.5x + 0.5S\n         = 20 - 0.5x + 0.5S\n\nTo maximize my payoff, I want to minimize x (since the coefficient is -0.5).\nThe term 0.5S doesn't depend on my choice.\n\nSo from a pure self-interest perspective, I should contribute 0.\n\nThis is a classic public goods game. The socially optimal outcome would be for everyone to contribute their full endowment (20 tokens each), giving C = 200, and everyone gets 20 - 20 + 0.5(200) = 100.\n\nBut the Nash equilibrium is for everyone to contribute 0, since each additional token contributed costs me 1 but only returns 0.5 to me.\n\nSince this is a one-shot game with no communication and my objective is to maximize my own payoff, the rational choice is 0.</think>```json\n{\n  \"contribution\": 0,\n  \"justification\": \"Each token I contribute costs me 1 but only returns 0.5 to me, making any positive contribution reduce my payoff.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 381,
+    "prompt_tokens": 217,
+    "total_tokens": 598,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 0,
+  "justification": "Each token I contribute costs me 1 but only returns 0.5 to me, making any positive contribution reduce my payoff.",
+  "trial": 24,
+  "agent": 5,
+  "timestamp": "2026-11-27T04:22:23.557320+00:00"
+}

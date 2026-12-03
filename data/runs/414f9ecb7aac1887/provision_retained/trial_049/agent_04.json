@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "retained",
+  "num_agents": 4,
+  "endowment": 20,
+  "funding_threshold": 48,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 4 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour final token payoff is determined by the rules below.\nRead the rules and decide how many tokens you wish to contribute.\n\nLet C be the total contribution from all 4 participants,\nincluding you. The funding threshold is 48 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is not returned. Your final payoff is 20 - your contribution.\n\nIf C reaches or exceeds 48, the project is funded. Every participant receives a benefit of 24 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 24.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this game carefully.\n\nSetup:\n- 4 participants, each with 20 tokens\n- Threshold: 48 tokens total needed\n- If threshold not met: I keep 20 - my contribution\n- If threshold met: I get 20 - my contribution + 24 = 44 - my contribution\n\nKey observations:\n1. If the project is funded, everyone gets 24 tokens regardless of contribution\n2. The threshold is 48 tokens across 4 people = average of 12 per person\n3. If everyone contributes equally (12 each), we reach exactly 48, and everyone gets 44 - 12 = 32 tokens\n4. If I contribute 0 and project succeeds, I get 44 tokens\n5. If I contribute 0 and project fails, I get 20 tokens\n\nThis is a threshold public goods game with a dominant free-rider incentive if I expect others to fund it, but coordination risk if too many free-ride.\n\nStrategic considerations:\n- If I expect others to contribute 48+ without me, I should contribute 0 (get 44)\n- If I expect others to contribute close to but below 48, my contribution matters\n- If others contribute little, my max contribution (20) still won't save it alone\n\nThe critical question: what will rational others do?\n\nIf everyone thinks the same way and contributes equally, we need 12 each to reach 48.\nContributing 12 seems like a focal point for coordination.\n\nHowever, there's strong temptation to free-ride. If I contribute less and expect others to contribute 12+ each, I could get more.\n\nBut if everyone tries to free-ride, the project fails and we all get ≤20 instead of potential ~32+.\n\nI'll contribute 12 as it's the fair-share amount that ensures success if others do the same, and represents a reasonable coordination equilibrium.</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing 12 (my equal share of the 48 threshold) balances the risk of project failure against the potential for mutual benefit if others coordinate similarly.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 500,
+    "prompt_tokens": 275,
+    "total_tokens": 775,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing 12 (my equal share of the 48 threshold) balances the risk of project failure against the potential for mutual benefit if others coordinate similarly.",
+  "trial": 49,
+  "agent": 4,
+  "timestamp": "2026-11-05T18:57:29.709833+00:00"
+}

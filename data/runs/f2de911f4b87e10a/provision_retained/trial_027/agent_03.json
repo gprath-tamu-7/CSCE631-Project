@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "retained",
+  "num_agents": 4,
+  "endowment": 20,
+  "funding_threshold": 48,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 4 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 4 participants,\nincluding you. The funding threshold is 48 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is not returned. Your final payoff is 20 - your contribution.\n\nIf C reaches or exceeds 48, the project is funded. Every participant receives a benefit of 24 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 24.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this public goods game with a threshold.\n\nKey facts:\n- 4 participants, each with 20 tokens\n- Threshold: 48 tokens needed\n- If threshold met: everyone gets 24 tokens benefit\n- If threshold not met: contributions are lost\n\nPayoff structure:\n- If funded: 20 - contribution + 24 = 44 - contribution\n- If not funded: 20 - contribution\n\nStrategic considerations:\n1. If the project is funded, I want to contribute as little as possible (ideally 0) to maximize my payoff at 44.\n2. The threshold is 48, and there are 4 players, so average needed is 12 per person.\n3. If everyone contributes 12, we each get 44 - 12 = 32 tokens.\n4. If I contribute 0 and others contribute enough (48 total), I get 44 tokens.\n5. But if everyone thinks this way, we get 20 tokens each (no funding).\n\nThe threshold of 48 with 4 players × 20 = 80 total possible means we need 60% contribution rate.\n\nEquilibrium analysis:\n- Contributing 0 is dominant if I believe others will reach 48 without me\n- But if everyone contributes 0, we all get 20\n- If 3 others contribute 16 each (48 total), and I contribute 0, I get 44\n- But would rational players contribute 16? They'd each get 44 - 16 = 28\n\nA focal point might be equal contribution: 12 each, giving everyone 32.\n\nRisk analysis:\n- Contributing 12: If others contribute 36+, I get 32. If they contribute less than 36, I lose my contribution.\n- Contributing 0: I get 20 if project fails, 44 if others fund it.\n\nGiven this is a one-shot game with no communication, I should consider:\nThe symmetric strategy where everyone contributes 12 seems most natural—it's equitable, hits the threshold exactly, and yields 32 tokens each versus 20 without coordination. Contributing slightly more (13-14) could hedge against minor defection, but 12 represents the cleanest focal point for mutual cooperation in this scenario.</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing 12 represents the equal-share focal point where if all participants contribute equally, we exactly meet the threshold and each earn 32 tokens versus 20 without cooperation.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 642,
+    "prompt_tokens": 261,
+    "total_tokens": 903,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing 12 represents the equal-share focal point where if all participants contribute equally, we exactly meet the threshold and each earn 32 tokens versus 20 without cooperation.",
+  "trial": 27,
+  "agent": 3,
+  "timestamp": "2026-11-03T01:02:26.606227+00:00"
+}

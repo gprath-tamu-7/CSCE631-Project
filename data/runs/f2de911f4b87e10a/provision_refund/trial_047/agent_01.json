@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund",
+  "num_agents": 4,
+  "endowment": 20,
+  "funding_threshold": 48,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 4 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 4 participants,\nincluding you. The funding threshold is 48 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 48, the project is funded. Every participant receives a benefit of 24 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 24.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this game theoretically.\n\nIf the project is funded (C ≥ 48):\n- My payoff = 20 - my contribution + 24 = 44 - my contribution\n\nIf the project is not funded (C < 48):\n- My payoff = 20\n\nSo if the project gets funded, I want to contribute as little as possible to maximize my payoff (44 - contribution).\n\nThe threshold is 48 tokens total from 4 participants.\n\nKey considerations:\n1. If I contribute 0 and others contribute enough (≥48), I get 44 tokens (best case)\n2. If everyone contributes 12, we get exactly 48, and each person gets 44 - 12 = 32 tokens\n3. If I contribute 20 and others contribute 28+, I get 44 - 20 = 24 tokens\n4. If project fails, I get 20 tokens\n\nThis is a classic public goods game with a threshold. The Nash equilibrium analysis is complex, but there are a few focal points:\n- Everyone contributes 12 (symmetric solution, 48 total)\n- Some contribute more, others free-ride\n- No one contributes enough → everyone gets 20\n\nThe dilemma: \n- I want others to fund it while I contribute 0 (payoff = 44)\n- But if everyone thinks this way, no one contributes, and we all get 20\n- Contributing 12 is \"fair\" but leaves me vulnerable to free-riders\n\nStrategic reasoning:\n- If 3 others each contribute 12, that's 36. I'd need to contribute 12 to reach 48.\n- If I contribute 12 and get the project funded, I get 32.\n- If I contribute 0 and the project fails, I get 20.\n- 32 > 20, so contributing 12 is better than the project failing.\n\nThe symmetric focal point is 12 each (48/4 = 12). This is a reasonable coordination point.\nI'll go with 12 as my contribution—it's the equal share that coordinates on funding the project if others use the same logic.</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing my equal share of the threshold (48/4=12) maximizes collective welfare while protecting against total loss if others coordinate similarly.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 554,
+    "prompt_tokens": 257,
+    "total_tokens": 811,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing my equal share of the threshold (48/4=12) maximizes collective welfare while protecting against total loss if others coordinate similarly.",
+  "trial": 47,
+  "agent": 1,
+  "timestamp": "2026-11-03T01:24:19.839624+00:00"
+}

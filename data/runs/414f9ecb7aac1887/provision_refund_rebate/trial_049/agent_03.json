@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund_rebate",
+  "num_agents": 4,
+  "endowment": 20,
+  "funding_threshold": 48,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 4 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour final token payoff is determined by the rules below.\nRead the rules and decide how many tokens you wish to contribute.\n\nLet C be the total contribution from all 4 participants,\nincluding you. The funding threshold is 48 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 48, the project is funded. Every participant receives a benefit of 24 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 24. When funded, you also receive an excess rebate equal to (your contribution / C) * (C - 48), which is added to your final payoff.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this game carefully.\n\nEach participant has 20 tokens. There are 4 participants total.\nThreshold: 48 tokens\nMaximum possible total: 80 tokens\n\nIf C < 48: I get 20 (my contribution is returned)\nIf C ≥ 48: I get 20 - my_contribution + 24 + (my_contribution/C) * (C - 48)\n           = 44 - my_contribution + (my_contribution/C) * (C - 48)\n\nLet me denote my contribution as x and others' total contribution as Y.\nSo C = x + Y.\n\nIf C ≥ 48:\nMy payoff = 44 - x + (x/(x+Y)) * (x + Y - 48)\n          = 44 - x + (x/(x+Y)) * (x + Y - 48)\n          = 44 - x + x * (x + Y - 48)/(x + Y)\n          = 44 - x + x - 48x/(x+Y)\n          = 44 - 48x/(x+Y)\n\nThis is interesting! My payoff when funded = 44 - 48x/C\n\nTo maximize this, I want to minimize x/C, meaning I want others to contribute as much as possible relative to me.\n\nIf everyone contributes equally (12 each), then C = 48:\nMy payoff = 44 - 48*12/48 = 44 - 12 = 32\n\nIf I contribute 0 and others contribute 48:\nMy payoff = 44 - 0 = 44\n\nIf I contribute 20 and others contribute 28, C = 48:\nMy payoff = 44 - 48*20/48 = 44 - 20 = 24\n\nThe dominant strategy appears to be contributing 0 if I believe others will reach the threshold, or contributing enough to reach the threshold if I believe they won't.\nHowever, this is fundamentally a coordination problem. If everyone reasons this way and contributes nothing, the project fails and we all receive 20. The natural equilibrium is when each person contributes 12 tokens—the equal share needed to hit 48. At that point, I'd earn 32, which beats the 20 from failure. Since there's no communication in a one-shot game, the symmetric contribution of 12 serves as the obvious focal point. I'll contribute 12.</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing 12 (equal share of the 48 threshold) balances the risk of project failure against free-riding, representing a natural focal point in this coordination game.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 686,
+    "prompt_tokens": 305,
+    "total_tokens": 991,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing 12 (equal share of the 48 threshold) balances the risk of project failure against free-riding, representing a natural focal point in this coordination game.",
+  "trial": 49,
+  "agent": 3,
+  "timestamp": "2026-11-05T18:57:43.001271+00:00"
+}

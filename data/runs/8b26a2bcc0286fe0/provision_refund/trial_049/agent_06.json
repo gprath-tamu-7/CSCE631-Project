@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund",
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": 120,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 10 participants,\nincluding you. The funding threshold is 120 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 120, the project is funded. Every participant receives a benefit of 60 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 60.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this public goods game with a threshold.\n\nKey facts:\n- 10 participants, each with 20 tokens\n- Threshold: 120 tokens\n- If threshold met: everyone gets 60 tokens\n- My payoff if funded: 20 - my contribution + 60 = 80 - my contribution\n- My payoff if not funded: 20\n\nAnalysis:\n- If the project is funded, I want to contribute as little as possible (ideally 0) to maximize my payoff at 80\n- If I contribute 0 and project funds: payoff = 80\n- If I contribute 20 and project funds: payoff = 60\n- If project doesn't fund: payoff = 20 regardless\n\nThe threshold is 120 tokens across 10 people. That's an average of 12 tokens per person.\n\nStrategic considerations:\n- If I expect others to contribute enough (≥120 total), I should contribute 0\n- If I expect others to contribute less than 120, I need to decide if it's worth contributing\n- If others contribute exactly 120 without me, contributing 0 gives me 80\n- The game has a coordination problem\n\nExpected behavior of others:\n- Rational players face the same dilemma\n- There's a tension between wanting the project funded and free-riding\n- Common focal points might be: equal sharing (12 each), or many contributing nothing\n\nRisk analysis:\n- If everyone tries to free-ride (contributes 0), total = 0, project fails, everyone gets 20\n- If everyone contributes equally (12), total = 120, project funds, everyone gets 80 - 12 = 68\n- If 9 people contribute 0 and I contribute 20, total = 20, project fails, I get 20\n\nGiven this is a one-shot game with no communication, I should consider:\n1. The safe option: contribute 0, hope others fund it (payoff: 80 if funded, 20 if not)\n2. The cooperative option: contribute 12 (fair share), hoping others do too (payoff: 68 if funded, 20 if not)\n3. Something in between\n\nThe high ratio of benefit (60) to endowment (20) alongside a threshold that demands meaningful but not total group contribution pushes me toward a moderate amount. Twelve tokens represents the equal split, and if enough others reason the same way, the project clears the threshold.\n\nThat said, zero is tempting since it's dominant if others fund it regardless - but universal free-riding collapses the whole thing to 20 each.\n\nI'll settle on 12 as a balanced bet, matching the fair share and supporting coordination.\n\n</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing my equal share of the threshold (120/10=12) balances the risk of project failure against the potential for free-riding, maximizing expected payoff if others reason similarly.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 692,
+    "prompt_tokens": 257,
+    "total_tokens": 949,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing my equal share of the threshold (120/10=12) balances the risk of project failure against the potential for free-riding, maximizing expected payoff if others reason similarly.",
+  "trial": 49,
+  "agent": 6,
+  "timestamp": "2026-11-27T04:52:49.049015+00:00"
+}

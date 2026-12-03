@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund",
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": 120,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 10 participants,\nincluding you. The funding threshold is 120 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 120, the project is funded. Every participant receives a benefit of 60 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 60.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this public goods game with a threshold.\n\nKey facts:\n- 10 participants, each with 20 tokens\n- Threshold: 120 tokens needed\n- If threshold met: everyone gets 60 tokens (net benefit of 60 - contribution)\n- If threshold not met: get refund (net = 20 tokens)\n\nStrategic considerations:\n\n1) If the project is funded, my payoff is 20 - c + 60 = 80 - c, where c is my contribution\n2) If not funded, my payoff is 20\n3) The project is strictly beneficial if funded (80 - c > 20 for any c < 60)\n\nWhat should others do?\n- Average needed: 120/10 = 12 tokens per person\n- If everyone contributes equally: 12 tokens each, payoff = 80 - 12 = 68\n\nBut there's a free-rider problem. If I expect others to contribute 120+, I should contribute 0 and get 80.\n\nHowever, if everyone thinks this way, we get 0 total and everyone gets 20.\n\nThis is a coordination game. The risk is:\n- Contributing a lot when others don't → waste contribution if threshold not met (but get refund)\n- Contributing nothing → project fails if others do the same\n\nGiven it's one-shot and no communication, I need to think about focal points:\n- Equal sharing (12 each) is a natural focal point\n- But some free-riding is rational\n\nSince contributions are refunded if threshold isn't met, the downside of contributing is limited to opportunity cost only if the project barely fails to reach threshold.\n\nActually wait - if threshold isn't met, I get my contribution back, so I get 20 regardless of what I contributed. So the only \"cost\" is if the project would have succeeded without my contribution.\n\nOptimal strategy: Contribute just enough to push total over 120, or 0 if others will reach it.\n\nBut I don't know others' choices. \nThe safest bet is matching the fair-share norm of 12, which signals cooperation and gives decent odds the group clears 120 together. I'll go with that.\n\n</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing my equal share of the threshold (120/10 = 12) to coordinate on the mutually beneficial outcome while minimizing personal cost.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 558,
+    "prompt_tokens": 257,
+    "total_tokens": 815,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing my equal share of the threshold (120/10 = 12) to coordinate on the mutually beneficial outcome while minimizing personal cost.",
+  "trial": 9,
+  "agent": 7,
+  "timestamp": "2026-11-27T04:03:47.331704+00:00"
+}

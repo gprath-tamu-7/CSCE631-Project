@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund_rebate",
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": 120,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour final token payoff is determined by the rules below.\nRead the rules and decide how many tokens you wish to contribute.\n\nLet C be the total contribution from all 10 participants,\nincluding you. The funding threshold is 120 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 120, the project is funded. Every participant receives a benefit of 60 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 60. When funded, you also receive an excess rebate equal to (your contribution / C) * (C - 120), which is added to your final payoff.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this game carefully.\n\nKey facts:\n- 10 participants, each has 20 tokens\n- Threshold: 120 tokens\n- If funded: base payoff = 20 - contribution + 60 = 80 - contribution\n- Plus rebate: (my contribution / C) * (C - 120)\n\nIf the project is funded and C = total contributions:\nMy payoff = 80 - my_contribution + (my_contribution / C) * (C - 120)\n         = 80 - my_contribution + my_contribution * (1 - 120/C)\n         = 80 - my_contribution * (120/C)\n\nTo maximize my payoff if funded, I want to minimize my_contribution * (120/C), which means contributing 0.\n\nBut if everyone thinks this way, C = 0 < 120, and everyone gets 20.\n\nIf the project is funded, even contributing 0 gives me 60 tokens (vs 20 if not funded).\n\nThe question is: what will others do?\n\nIf I expect C (from others) to be around 108-120, my contribution of 12 could make the difference.\n\nIf I contribute c and total is C:\n- If C < 120: I get 20\n- If C >= 120: I get 80 - c + (c/C)*(C-120) = 80 - c*120/C\n\nExpected behavior: This is a threshold public goods game. The rational equilibrium is tricky. If I believe others will contribute enough, I should contribute 0. But if no one contributes, we all lose out.\n\nA common focal point in such games is equal contribution: 120/10 = 12 tokens each.\n\nContributing 12 is a \"fair share\" approach that ensures funding if others do similarly.</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing my equal share of the threshold (120/10 = 12) balances the risk of project failure against free-riding, assuming others reason similarly about fair coordination.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 489,
+    "prompt_tokens": 305,
+    "total_tokens": 794,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing my equal share of the threshold (120/10 = 12) balances the risk of project failure against free-riding, assuming others reason similarly about fair coordination.",
+  "trial": 44,
+  "agent": 4,
+  "timestamp": "2026-11-27T05:51:32.405948+00:00"
+}

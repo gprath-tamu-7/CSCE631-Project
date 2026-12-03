@@ -1,0 +1,41 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund",
+  "num_agents": 4,
+  "endowment": 20,
+  "funding_threshold": 48,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 4 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 4 participants,\nincluding you. The funding threshold is 48 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 48, the project is funded. Every participant receives a benefit of 24 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 24.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this public goods game with a threshold.\n\nKey facts:\n- 4 participants, each has 20 tokens\n- Threshold: 48 tokens total needed\n- If threshold met: everyone gets 24 tokens benefit\n- My payoff if funded: 20 - my contribution + 24 = 44 - my contribution\n- My payoff if not funded: 20\n\nStrategic considerations:\n1. If the project is funded, I want to contribute as little as possible (ideally 0) to maximize payoff at 44.\n2. If others contribute enough (≥48), I should contribute 0.\n3. If the project fails, I get 20 back regardless.\n\nWhat might others do?\n- If everyone contributes equally: 48/4 = 12 tokens each\n- If 3 people contribute equally to reach 48: 48/3 = 16 tokens each\n- Rational players face the same incentive to free-ride\n\nThe critical question: Will the threshold be met?\n\nIf I believe others will contribute enough:\n- Best response: contribute 0, get payoff of 44\n\nIf I believe the threshold won't be met without me:\n- If others contribute X < 48, I need to contribute (48 - X)\n- My payoff would be 44 - (48 - X) = X - 4\n- This is only better than 20 if X > 24\n\nRisk analysis:\n- If all 4 contribute 12 each: threshold exactly met, payoff = 32\n- If I contribute 0 and others contribute 16 each: threshold met (48), my payoff = 44\n- If everyone tries to free-ride (0): threshold not met, payoff = 20\n\nThis is a coordination game. Contributing 12 is the \"fair share\" that ensures success if everyone does it. But there's strong incentive to free-ride.\n\nGiven this is one-shot with no communication, I should consider:\nThe tension between the optimal individual strategy (free-riding) and the collective need for coordination. Contributing 12 provides a reasonable safety net—if others also contribute 12, we hit the threshold and I get 32. Contributing 0 is tempting but risky; it only works if I'm certain others will cover the full 48. I'll go with 12 as the balanced choice that signals cooperation while ensuring the project succeeds if others do the same.</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing 12 ensures the threshold is met if all participants contribute their equal share, yielding a payoff of 32 versus 20 if the project fails.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 589,
+    "prompt_tokens": 257,
+    "total_tokens": 846,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": 589
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": 257,
+      "cache_creation_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "contribution": 12,
+  "justification": "Contributing 12 ensures the threshold is met if all participants contribute their equal share, yielding a payoff of 32 versus 20 if the project fails.",
+  "trial": 14,
+  "agent": 1,
+  "timestamp": "2026-11-03T00:49:30.792636+00:00"
+}

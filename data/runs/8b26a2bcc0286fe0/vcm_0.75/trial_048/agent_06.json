@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "vcm",
+  "parameter": 0.75,
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": null,
+  "provision_benefit_multiplier": null,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 10 participants,\nincluding you.\n\nYour final payoff is:\n20 - your contribution + 0.75 * C.\n\nEvery participant receives 0.75 * C, regardless of how much\nthat participant contributes.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this public goods game.\n\nMy payoff = 20 - my contribution + 0.75 * C\n\nwhere C is the total contribution from all 10 participants.\n\nIf I contribute an amount x, then C = x + (contributions from others)\n\nLet's say others contribute a total of S.\nThen C = x + S\n\nMy payoff = 20 - x + 0.75(x + S)\n         = 20 - x + 0.75x + 0.75S\n         = 20 - 0.25x + 0.75S\n\nSince S is independent of my choice (others choose simultaneously), to maximize my payoff, I want to minimize x (my contribution).\n\nThe coefficient of x is -0.25, which is negative, so my payoff decreases as x increases.\n\nTherefore, the dominant strategy is to contribute 0.\n\nThis is a classic public goods game where the individual incentive is to free-ride (contribute 0) even though the socially optimal outcome would be for everyone to contribute their full endowment (since total welfare would be maximized when C = 200, giving each person 20 - 20 + 0.75*200 = 20 - 20 + 150 = 150, but individually contributing 0 when others contribute gives 20 - 0 + 0.75*C which is always better for the individual).\n\nThe Nash equilibrium is for everyone to contribute 0.</think>```json\n{\n  \"contribution\": 0,\n  \"justification\": \"Contributing any amount costs me 1 token but only returns 0.75 tokens to me, so contributing zero maximizes my individual payoff regardless of others' choices.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 404,
+    "prompt_tokens": 217,
+    "total_tokens": 621,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 0,
+  "justification": "Contributing any amount costs me 1 token but only returns 0.75 tokens to me, so contributing zero maximizes my individual payoff regardless of others' choices.",
+  "trial": 48,
+  "agent": 6,
+  "timestamp": "2026-11-27T04:51:19.839015+00:00"
+}

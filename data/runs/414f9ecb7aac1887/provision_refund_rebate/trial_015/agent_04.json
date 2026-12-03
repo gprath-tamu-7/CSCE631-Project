@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund_rebate",
+  "num_agents": 4,
+  "endowment": 20,
+  "funding_threshold": 48,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 4 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour final token payoff is determined by the rules below.\nRead the rules and decide how many tokens you wish to contribute.\n\nLet C be the total contribution from all 4 participants,\nincluding you. The funding threshold is 48 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 48, the project is funded. Every participant receives a benefit of 24 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 24. When funded, you also receive an excess rebate equal to (your contribution / C) * (C - 48), which is added to your final payoff.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me think through this game carefully.\n\nEach participant has 20 tokens. There are 4 participants.\n- Total possible contributions: 80 tokens\n- Threshold: 48 tokens\n- If threshold not met: I get 20 tokens back\n- If threshold met: I get 20 - my contribution + 24 + rebate\n  - The rebate is (my contribution / C) * (C - 48)\n\nIf the project is funded, my payoff is:\n20 - my_contribution + 24 + (my_contribution / C) * (C - 48)\n= 44 - my_contribution + (my_contribution / C) * (C - 48)\n\nLet me denote my contribution as x and others' total contribution as O.\nThen C = x + O.\n\nIf C ≥ 48:\nPayoff = 44 - x + (x / (x + O)) * (x + O - 48)\n= 44 - x + x * (x + O - 48) / (x + O)\n= 44 - x + x - 48x / (x + O)\n= 44 - 48x / (x + O)\n\nTo maximize this, I want to minimize x / (x + O), which means I want x to be as small as possible relative to the total.\n\nHowever, I need to ensure the threshold is met. If I assume others contribute O, then:\n- If O ≥ 48, project funded without me, I should contribute 0: payoff = 44\n- If O < 48, I need to contribute at least 48 - O to fund it\n\nThe problem is I don't know what others will contribute. This is a coordination game.\n\nIf everyone contributes equally (12 tokens each), then C = 48, and payoff = 44 - 48*12/48 = 44 - 12 = 32.\n\nIf I contribute 12 and expect others to contribute 12 each (total O = 36), then C = 48, payoff = 44 - 48*12/48 = 32.\nWhen the project is funded, my payoff simplifies to 44 - 48(x/C), so it depends entirely on my proportional share of contributions. Whether everyone puts in 15 tokens for a total of 60 or splits it equally at 12 each, I still end up with 32. The natural coordination point is equal sharing of 12 tokens per person to meet the threshold, so I'll go with that.</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing 12 tokens (equal share of the 48 threshold) coordinates on the symmetric equilibrium where all participants share the cost equally.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 693,
+    "prompt_tokens": 305,
+    "total_tokens": 998,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing 12 tokens (equal share of the 48 threshold) coordinates on the symmetric equilibrium where all participants share the cost equally.",
+  "trial": 15,
+  "agent": 4,
+  "timestamp": "2026-11-05T18:24:09.626862+00:00"
+}

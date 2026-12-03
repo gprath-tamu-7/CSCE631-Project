@@ -1,0 +1,32 @@
+{
+  "model": "protected.gpt-5.2",
+  "game_type": "vcm",
+  "parameter": 0.75,
+  "num_agents": 4,
+  "endowment": 20,
+  "funding_threshold": null,
+  "provision_benefit_multiplier": null,
+  "prompt": "You are one of 4 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 4 participants,\nincluding you.\n\nYour final payoff is:\n20 - your contribution + 0.75 * C.\n\nEvery participant receives 0.75 * C, regardless of how much\nthat participant contributes.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "{\"contribution\":0,\"justification\":\"Because I receive 0.75 of every token contributed by anyone but personally pay 1 per token I contribute, my best response is to contribute nothing.\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 44,
+    "prompt_tokens": 164,
+    "total_tokens": 208,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 0,
+  "justification": "Because I receive 0.75 of every token contributed by anyone but personally pay 1 per token I contribute, my best response is to contribute nothing.",
+  "trial": 47,
+  "agent": 4,
+  "timestamp": "2026-11-03T03:06:56.857885+00:00"
+}

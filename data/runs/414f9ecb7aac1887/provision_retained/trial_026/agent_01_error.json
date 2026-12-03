@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-11-05T18:31:11.863334+00:00",
+  "exception_type": "NameError",
+  "game_type": "provision",
+  "parameter": "retained",
+  "trial": 26,
+  "agent": 1
+}

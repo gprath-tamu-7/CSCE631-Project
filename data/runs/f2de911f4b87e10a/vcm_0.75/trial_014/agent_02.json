@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "vcm",
+  "parameter": 0.75,
+  "num_agents": 4,
+  "endowment": 20,
+  "funding_threshold": null,
+  "provision_benefit_multiplier": null,
+  "prompt": "You are one of 4 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 4 participants,\nincluding you.\n\nYour final payoff is:\n20 - your contribution + 0.75 * C.\n\nEvery participant receives 0.75 * C, regardless of how much\nthat participant contributes.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this public goods game.\n\nMy payoff is: 20 - my_contribution + 0.75 * C\nwhere C = total contributions from all 4 participants\n\nLet's say I contribute x and the others contribute a total of S.\nThen C = x + S\n\nMy payoff = 20 - x + 0.75(x + S)\n         = 20 - x + 0.75x + 0.75S\n         = 20 - 0.25x + 0.75S\n\nSince S (others' contributions) is fixed from my perspective, to maximize my payoff, I should minimize x (my contribution).\n\nThe derivative with respect to x is -0.25, which is negative, so my payoff decreases as x increases.\n\nTherefore, the dominant strategy is to contribute 0.\n\nThis is a classic public goods game where the marginal per capita return (MPCR) is 0.75. Since 0.75 < 1, each token I contribute costs me 1 but only returns 0.75 to me (though it returns 0.75 to each other player too). From a purely self-interested perspective, I should contribute 0.\n\nHowever, if everyone thinks this way, everyone contributes 0 and everyone gets 20 tokens.\nIf everyone contributed everything (20), then C = 80, and everyone would get 20 - 20 + 0.75*80 = 0 + 60 = 60 tokens.\n\nBut since this is a one-shot game with no communication and the goal is to maximize my own payoff, the Nash equilibrium is for everyone to contribute 0.</think>```json\n{\n  \"contribution\": 0,\n  \"justification\": \"Contributing costs me 1 token but only returns 0.75 tokens to me, so contributing any amount reduces my payoff.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 442,
+    "prompt_tokens": 217,
+    "total_tokens": 659,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 0,
+  "justification": "Contributing costs me 1 token but only returns 0.75 tokens to me, so contributing any amount reduces my payoff.",
+  "trial": 14,
+  "agent": 2,
+  "timestamp": "2026-11-03T00:49:00.199511+00:00"
+}

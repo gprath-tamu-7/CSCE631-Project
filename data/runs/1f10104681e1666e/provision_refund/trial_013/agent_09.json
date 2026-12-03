@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund",
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": 120,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour final token payoff is determined by the rules below.\nRead the rules and decide how many tokens you wish to contribute.\n\nLet C be the total contribution from all 10 participants,\nincluding you. The funding threshold is 120 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 120, the project is funded. Every participant receives a benefit of 60 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 60.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this public goods game with a threshold.\n\nKey facts:\n- 10 participants, each with 20 tokens\n- Threshold: 120 tokens needed\n- If threshold met: everyone gets 60 tokens\n- My payoff if funded: 20 - contribution + 60 = 80 - contribution\n- My payoff if not funded: 20\n\nThe threshold is 120 tokens. With 10 people, that's an average of 12 tokens per person.\n\nIf I believe the project will be funded:\n- Best response is to contribute 0 (payoff = 80)\n- But if everyone thinks this way, we get C = 0 < 120, so everyone gets 20\n\nIf I believe the project won't be funded:\n- Best response is to contribute 0 (payoff = 20)\n\nThis is a coordination game. The efficient outcome is for the project to be funded (everyone can get 80 if they contribute 12 each, vs 20 if no one contributes).\n\nStrategic considerations:\n- If exactly 9 others contribute 12 each, that's 108 tokens. I'd need to contribute 12 to reach 120.\n- If I contribute 12 and others do too on average, we reach threshold and I get 80 - 12 = 68 tokens (much better than 20)\n- The focal point seems to be equal sharing: 120/10 = 12 tokens each\n\nI should contribute 12 because:\n1. It's the fair share (120/10)\n2. If most others reason similarly, the project succeeds\n3. 68 tokens >> 20 tokens\n4. It's a focal point for coordination</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing my equal share of the threshold (120/10=12) maximizes collective welfare and my expected payoff if others coordinate similarly.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 452,
+    "prompt_tokens": 271,
+    "total_tokens": 723,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing my equal share of the threshold (120/10=12) maximizes collective welfare and my expected payoff if others coordinate similarly.",
+  "trial": 13,
+  "agent": 9,
+  "timestamp": "2026-11-27T05:13:04.720919+00:00"
+}

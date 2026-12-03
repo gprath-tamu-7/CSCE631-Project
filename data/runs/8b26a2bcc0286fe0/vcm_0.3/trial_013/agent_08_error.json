@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-11-27T04:08:17.644562+00:00",
+  "exception_type": "BadRequestError",
+  "game_type": "vcm",
+  "parameter": 0.3,
+  "trial": 13,
+  "agent": 8
+}

@@ -1,0 +1,41 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "retained",
+  "num_agents": 4,
+  "endowment": 20,
+  "funding_threshold": 48,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 4 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 4 participants,\nincluding you. The funding threshold is 48 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is not returned. Your final payoff is 20 - your contribution.\n\nIf C reaches or exceeds 48, the project is funded. Every participant receives a benefit of 24 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 24.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this step-by-step:\n\n1. I have 20 tokens to start\n2. There are 4 participants total\n3. Threshold is 48 tokens\n4. If funded: I get 20 - my_contribution + 24 = 44 - my_contribution\n5. If not funded: I get 20 - my_contribution\n\nKey insights:\n- If the project is funded, I gain 24 but lose my contribution, so net gain is 24 - contribution\n- My best outcome if funded is contributing 0 (getting 44 tokens)\n- If I think others will reach 48 without me, I should contribute 0\n- If I think we'll fall short without me, I need to consider whether it's worth contributing\n\nAverage fair share would be 48/4 = 12 tokens each.\n\nIf everyone contributes 12, we each get 44 - 12 = 32 tokens.\nIf I contribute 0 and others contribute enough, I get 44 tokens.\nIf nobody contributes enough, I should contribute 0 to keep my 20.\n\nThis is a threshold public goods game with a dominant strategy problem:\n- Contributing creates a collective benefit\n- But there's an incentive to free-ride\n\nSince this is one-shot and simultaneous, I should think about:\n1. What will rational others do?\n2. Risk of coordination failure\n\nIf all 4 contribute 12, we all get 32 (net +12 each).\nIf 3 contribute 16 each and I contribute 0, they get 28 and I get 44.\nIf everyone tries to free-ride (0), we all get 20.\n\nThe Nash equilibrium analysis suggests multiple equilibria exist. The safest cooperative strategy is contributing my \"fair share\" of 12, as this ensures funding if others do the same.\n\nI'll contribute 12 as a balanced approach.</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing my equal share of the threshold (48/4=12) balances cooperation incentives with the risk that others may free-ride, maximizing expected payoff under uncertainty.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 507,
+    "prompt_tokens": 261,
+    "total_tokens": 768,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": 507
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": 261,
+      "cache_creation_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "contribution": 12,
+  "justification": "Contributing my equal share of the threshold (48/4=12) balances cooperation incentives with the risk that others may free-ride, maximizing expected payoff under uncertainty.",
+  "trial": 9,
+  "agent": 2,
+  "timestamp": "2026-11-03T00:37:20.506356+00:00"
+}

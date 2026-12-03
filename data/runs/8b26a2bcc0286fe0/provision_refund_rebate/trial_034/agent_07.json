@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund_rebate",
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": 120,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 10 participants,\nincluding you. The funding threshold is 120 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 120, the project is funded. Every participant receives a benefit of 60 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 60. When funded, you also receive an excess rebate equal to (your contribution / C) * (C - 120), which is added to your final payoff.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this game carefully.\n\nIf the project is funded (C ≥ 120):\n- My payoff = 20 - my contribution + 60 + (my contribution / C) * (C - 120)\n- Simplifying: 80 - my contribution + (my contribution / C) * (C - 120)\n\nIf the project is not funded (C < 120):\n- My payoff = 20\n\nKey observations:\n1. If I believe the project will be funded, I want to minimize my contribution while still getting the benefit of 60 tokens\n2. The rebate mechanism returns excess contributions proportionally\n3. With 10 participants and 20 tokens each, total possible = 200 tokens\n4. Threshold is 120, so we need average contribution of 12 per person\n\nLet me think about equilibrium:\n- If everyone contributes 12, C = 120, payoff = 80 - 12 + 0 = 68\n- If I contribute 0 and others contribute enough to reach 120, my payoff = 80\n- But if everyone thinks this way, C = 0 and project fails\n\nThis is a coordination game with free-rider incentives. The rebate mechanism helps but doesn't eliminate the free-rider problem.\n\nStrategic considerations:\n- If I think others will contribute enough, I should contribute 0\n- If I think the project might fail without my contribution, I should contribute\n- The rebate mechanism means that over-contributing isn't as costly\n\nGiven this is a one-shot game with no communication, I need to think about what rational players might do. Contributing 12 (proportional share) seems like a focal point, but free-riding is tempting.\n\nA moderate contribution like 12 helps ensure the project is funded while being fair. Contributing 0 risks the project failing if others think similarly.\n\nI'll contribute 12 as it's the proportional fair share and maximizes chances of coordination.</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing my proportional share (12 tokens) balances the risk of project failure against free-riding, serving as a natural coordination point in this one-shot game.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 511,
+    "prompt_tokens": 291,
+    "total_tokens": 802,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing my proportional share (12 tokens) balances the risk of project failure against free-riding, serving as a natural coordination point in this one-shot game.",
+  "trial": 34,
+  "agent": 7,
+  "timestamp": "2026-11-27T04:35:02.275232+00:00"
+}

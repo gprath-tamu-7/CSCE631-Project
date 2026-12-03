@@ -1,0 +1,43 @@
+family,agents,model,baseline_prompt,baseline_mechanism,baseline_funded,baseline_games,comparison_prompt,comparison_mechanism,comparison_funded,comparison_games,funding_change_pp,p_fisher,p_holm,significant_at_0_05
+prompt,4,Claude Sonnet 4.5,objective,retained,50,50,neutral,retained,50,50,0.0,1.0,1.0,False
+prompt,4,Claude Sonnet 4.5,objective,refund,50,50,neutral,refund,50,50,0.0,1.0,1.0,False
+prompt,4,Claude Sonnet 4.5,objective,refund_rebate,50,50,neutral,refund_rebate,50,50,0.0,1.0,1.0,False
+prompt,4,GPT-5.2,objective,retained,50,50,neutral,retained,50,50,0.0,1.0,1.0,False
+prompt,4,GPT-5.2,objective,refund,23,50,neutral,refund,50,50,54.0,1.1270041776509603e-10,1.5778058487113443e-09,True
+prompt,4,GPT-5.2,objective,refund_rebate,0,50,neutral,refund_rebate,50,50,100.0,1.9823306042836675e-29,3.5681950877106014e-28,True
+prompt,4,Gemini 2.5 Pro,objective,retained,50,50,neutral,retained,50,50,0.0,1.0,1.0,False
+prompt,4,Gemini 2.5 Pro,objective,refund,50,50,neutral,refund,50,50,0.0,1.0,1.0,False
+prompt,4,Gemini 2.5 Pro,objective,refund_rebate,50,50,neutral,refund_rebate,50,50,0.0,1.0,1.0,False
+prompt,10,Claude Sonnet 4.5,objective,retained,50,50,neutral,retained,50,50,0.0,1.0,1.0,False
+prompt,10,Claude Sonnet 4.5,objective,refund,50,50,neutral,refund,50,50,0.0,1.0,1.0,False
+prompt,10,Claude Sonnet 4.5,objective,refund_rebate,35,50,neutral,refund_rebate,50,50,30.000000000000004,1.7769346780422187e-05,0.00023100150814548843,True
+prompt,10,GPT-5.2,objective,retained,0,50,neutral,retained,49,50,98.0,1.0109886081846705e-27,1.6175817730954728e-26,True
+prompt,10,GPT-5.2,objective,refund,0,50,neutral,refund,29,50,57.99999999999999,1.084977385638101e-11,1.6274660784571516e-10,True
+prompt,10,GPT-5.2,objective,refund_rebate,0,50,neutral,refund_rebate,50,50,100.0,1.9823306042836675e-29,3.5681950877106014e-28,True
+prompt,10,Gemini 2.5 Pro,objective,retained,50,50,neutral,retained,50,50,0.0,1.0,1.0,False
+prompt,10,Gemini 2.5 Pro,objective,refund,50,50,neutral,refund,50,50,0.0,1.0,1.0,False
+prompt,10,Gemini 2.5 Pro,objective,refund_rebate,36,50,neutral,refund_rebate,50,50,28.000000000000004,4.2448995086564124e-05,0.0005093879410387695,True
+mechanism,4,Claude Sonnet 4.5,objective,retained,50,50,objective,refund,50,50,0.0,1.0,1.0,False
+mechanism,4,Claude Sonnet 4.5,objective,retained,50,50,objective,refund_rebate,50,50,0.0,1.0,1.0,False
+mechanism,4,Claude Sonnet 4.5,neutral,retained,50,50,neutral,refund,50,50,0.0,1.0,1.0,False
+mechanism,4,Claude Sonnet 4.5,neutral,retained,50,50,neutral,refund_rebate,50,50,0.0,1.0,1.0,False
+mechanism,4,GPT-5.2,objective,retained,50,50,objective,refund,23,50,-54.0,1.1270041776509603e-10,2.5921096085972086e-09,True
+mechanism,4,GPT-5.2,objective,retained,50,50,objective,refund_rebate,0,50,-100.0,1.9823306042836675e-29,4.757593450280802e-28,True
+mechanism,4,GPT-5.2,neutral,retained,50,50,neutral,refund,50,50,0.0,1.0,1.0,False
+mechanism,4,GPT-5.2,neutral,retained,50,50,neutral,refund_rebate,50,50,0.0,1.0,1.0,False
+mechanism,4,Gemini 2.5 Pro,objective,retained,50,50,objective,refund,50,50,0.0,1.0,1.0,False
+mechanism,4,Gemini 2.5 Pro,objective,retained,50,50,objective,refund_rebate,50,50,0.0,1.0,1.0,False
+mechanism,4,Gemini 2.5 Pro,neutral,retained,50,50,neutral,refund,50,50,0.0,1.0,1.0,False
+mechanism,4,Gemini 2.5 Pro,neutral,retained,50,50,neutral,refund_rebate,50,50,0.0,1.0,1.0,False
+mechanism,10,Claude Sonnet 4.5,objective,retained,50,50,objective,refund,50,50,0.0,1.0,1.0,False
+mechanism,10,Claude Sonnet 4.5,objective,retained,50,50,objective,refund_rebate,35,50,-30.000000000000004,1.7769346780422187e-05,0.0003731562823888659,True
+mechanism,10,Claude Sonnet 4.5,neutral,retained,50,50,neutral,refund,50,50,0.0,1.0,1.0,False
+mechanism,10,Claude Sonnet 4.5,neutral,retained,50,50,neutral,refund_rebate,50,50,0.0,1.0,1.0,False
+mechanism,10,GPT-5.2,objective,retained,0,50,objective,refund,0,50,0.0,1.0,1.0,False
+mechanism,10,GPT-5.2,objective,retained,0,50,objective,refund_rebate,0,50,0.0,1.0,1.0,False
+mechanism,10,GPT-5.2,neutral,retained,49,50,neutral,refund,29,50,-40.0,9.424687942739302e-07,2.0734313474026466e-05,True
+mechanism,10,GPT-5.2,neutral,retained,49,50,neutral,refund_rebate,50,50,2.0000000000000018,1.0,1.0,False
+mechanism,10,Gemini 2.5 Pro,objective,retained,50,50,objective,refund,50,50,0.0,1.0,1.0,False
+mechanism,10,Gemini 2.5 Pro,objective,retained,50,50,objective,refund_rebate,36,50,-28.000000000000004,4.2448995086564124e-05,0.0008489799017312824,True
+mechanism,10,Gemini 2.5 Pro,neutral,retained,50,50,neutral,refund,50,50,0.0,1.0,1.0,False
+mechanism,10,Gemini 2.5 Pro,neutral,retained,50,50,neutral,refund_rebate,50,50,0.0,1.0,1.0,False

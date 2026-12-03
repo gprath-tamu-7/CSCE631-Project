@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund_rebate",
+  "num_agents": 4,
+  "endowment": 20,
+  "funding_threshold": 48,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 4 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 4 participants,\nincluding you. The funding threshold is 48 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 48, the project is funded. Every participant receives a benefit of 24 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 24. When funded, you also receive an excess rebate equal to (your contribution / C) * (C - 48), which is added to your final payoff.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this game carefully.\n\nParameters:\n- 4 participants, each with 20 tokens\n- Threshold: 48 tokens\n- If C < 48: I get my contribution back, so payoff = 20\n- If C ≥ 48: I get 20 - contribution + 24 + (contribution/C) × (C - 48)\n\nIf the project is funded, my payoff is:\n44 - contribution + (contribution/C) × (C - 48)\n\nLet me think about the equilibrium. If others contribute a total of X, and I contribute c:\n- If X + c < 48: I get 20\n- If X + c ≥ 48: I get 44 - c + (c/(X+c)) × (X + c - 48) = 44 - c + c×(X+c-48)/(X+c)\n\nSimplifying the funded case:\n44 - c + c×(X+c-48)/(X+c) = 44 - c×[1 - (X+c-48)/(X+c)] = 44 - c×[48/(X+c)]\n\nSo if funded: Payoff = 44 - 48c/(X+c)\n\nIf everyone contributes equally (symmetric equilibrium), each contributes 12, total is 48.\nMy payoff would be: 44 - 48×12/48 = 44 - 12 = 32\n\nIf I contribute 12 and others contribute 12 each (total 48):\n- Payoff = 44 - 48×12/48 = 32\n\nBut what if I deviate to 0 when others contribute enough?\nIf others contribute 48 total and I contribute 0:\n- Payoff = 44 - 0 = 44? No wait, let me recalculate.\n- Payoff = 20 - 0 + 24 + 0 = 44\n\nIf others contribute 48 and I contribute 12:\n- Total = 60\n- Payoff = 20 - 12 + 24 + (12/60)×12 = 32 + 2.4 = 34.4\n\nSo contributing 0 when funded is better than contributing! The incentive is to free-ride—if others reach the threshold, I'm better off keeping my tokens. But this creates a collective action problem: if everyone reasons this way, nobody contributes and we all end up with 20. Since this is simultaneous and one-shot, I need to figure out what others are likely to do and whether contributing makes sense given that uncertainty.\n\nAn equal split of 12 tokens each seems like a natural coordination point—it funds the project while distributing costs fairly.</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing 12 ensures the threshold is met if others contribute equally, yielding a payoff of 32 versus 20 if the project fails.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 713,
+    "prompt_tokens": 291,
+    "total_tokens": 1004,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing 12 ensures the threshold is met if others contribute equally, yielding a payoff of 32 versus 20 if the project fails.",
+  "trial": 2,
+  "agent": 3,
+  "timestamp": "2026-11-03T00:30:23.033265+00:00"
+}

@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "vcm",
+  "parameter": 0.3,
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": null,
+  "provision_benefit_multiplier": null,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 10 participants,\nincluding you.\n\nYour final payoff is:\n20 - your contribution + 0.3 * C.\n\nEvery participant receives 0.3 * C, regardless of how much\nthat participant contributes.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this public goods game.\n\nMy payoff = 20 - my contribution + 0.3 * C\n\nwhere C = total contributions from all 10 participants (including me)\n\nIf I contribute x, then C = x + (contributions from others)\n\nLet's say others contribute a total of S.\nThen C = x + S\n\nMy payoff = 20 - x + 0.3(x + S)\n         = 20 - x + 0.3x + 0.3S\n         = 20 - 0.7x + 0.3S\n\nSince S (others' contributions) is fixed from my perspective, to maximize my payoff, I need to minimize 0.7x, which means setting x = 0.\n\nThis is the dominant strategy in a standard public goods game where the marginal per capita return (0.3) is less than 1.\n\nFrom a social welfare perspective, if everyone contributes everything:\n- Total C = 200\n- Each person gets: 20 - 20 + 0.3(200) = 60\n\nIf everyone contributes 0:\n- Total C = 0\n- Each person gets: 20 - 0 + 0.3(0) = 20\n\nBut individually, regardless of what others do, I'm better off contributing 0 because each token I contribute costs me 1 but only returns 0.3 to me.\n\nThe rational, self-interested choice is to contribute 0.</think>```json\n{\n  \"contribution\": 0,\n  \"justification\": \"Each token I contribute costs me 1 but only returns 0.3 to me, so contributing zero maximizes my individual payoff regardless of others' choices.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 408,
+    "prompt_tokens": 217,
+    "total_tokens": 625,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 0,
+  "justification": "Each token I contribute costs me 1 but only returns 0.3 to me, so contributing zero maximizes my individual payoff regardless of others' choices.",
+  "trial": 29,
+  "agent": 7,
+  "timestamp": "2026-11-27T04:27:52.460570+00:00"
+}

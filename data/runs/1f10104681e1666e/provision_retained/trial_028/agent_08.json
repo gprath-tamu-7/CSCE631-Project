@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "retained",
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": 120,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour final token payoff is determined by the rules below.\nRead the rules and decide how many tokens you wish to contribute.\n\nLet C be the total contribution from all 10 participants,\nincluding you. The funding threshold is 120 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is not returned. Your final payoff is 20 - your contribution.\n\nIf C reaches or exceeds 120, the project is funded. Every participant receives a benefit of 60 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 60.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this public goods game with a threshold.\n\nKey facts:\n- 10 participants, each with 20 tokens\n- Threshold: 120 tokens\n- If threshold met: everyone gets 60 tokens\n- If threshold not met: lose contribution, keep remaining endowment\n\nPayoff structure:\n- If C < 120: Payoff = 20 - my contribution\n- If C ≥ 120: Payoff = 20 - my contribution + 60 = 80 - my contribution\n\nAnalysis:\n- If project funds, I want to contribute 0 (payoff = 80)\n- If project fails, I want to contribute 0 (payoff = 20)\n- So contributing 0 dominates... but if everyone thinks this way, C = 0 and project fails\n\nThe threshold is 120 tokens. With 10 people, that's an average of 12 tokens per person.\n\nIf I expect others to contribute rationally toward the threshold, I should consider:\n1. If I believe the threshold will be met without me, contribute 0\n2. If I believe I'm pivotal (others contribute 108-119), I should contribute enough to reach 120\n3. If I believe others won't contribute enough even with my max, don't waste tokens\n\nThe rational focal point in threshold public goods games is often equal sharing when the benefit (60) exceeds the per-person threshold cost (12). \n\nNet benefit if everyone contributes 12: 80 - 12 = 68 vs 20 (baseline)\n\nSince 60 > 12, it's collectively rational to fund the project. The equal-share solution of 12 tokens is a natural focal point.\n\nI'll contribute 12 tokens as it's the fair share and a reasonable focal point for coordination.</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing my equal share of the 120 threshold (12 tokens) is the fair focal point that makes the mutually beneficial project succeed if others reason similarly.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 478,
+    "prompt_tokens": 275,
+    "total_tokens": 753,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing my equal share of the 120 threshold (12 tokens) is the fair focal point that makes the mutually beneficial project succeed if others reason similarly.",
+  "trial": 28,
+  "agent": 8,
+  "timestamp": "2026-11-27T05:31:07.641916+00:00"
+}

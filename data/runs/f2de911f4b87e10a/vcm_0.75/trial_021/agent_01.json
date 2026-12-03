@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "vcm",
+  "parameter": 0.75,
+  "num_agents": 4,
+  "endowment": 20,
+  "funding_threshold": null,
+  "provision_benefit_multiplier": null,
+  "prompt": "You are one of 4 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 4 participants,\nincluding you.\n\nYour final payoff is:\n20 - your contribution + 0.75 * C.\n\nEvery participant receives 0.75 * C, regardless of how much\nthat participant contributes.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this public goods game.\n\nMy payoff = 20 - my_contribution + 0.75 * C\nwhere C = total contributions from all 4 participants\n\nLet's say I contribute amount x, and others contribute a total of Y.\nThen C = x + Y\n\nMy payoff = 20 - x + 0.75(x + Y)\n         = 20 - x + 0.75x + 0.75Y\n         = 20 - 0.25x + 0.75Y\n\nSince Y (others' contributions) is independent of my choice, to maximize my payoff, I should minimize x (my contribution).\n\nThe coefficient of x is -0.25, which is negative, so my payoff decreases as x increases.\n\nTherefore, the dominant strategy is to contribute 0.\n\nThis is a classic public goods game where the individual return (0.75) is less than the cost (1), but the social return (4 * 0.75 = 3) exceeds the cost. From a purely self-interested perspective with no cooperation, contributing 0 is optimal.\n\nLet me verify: if I contribute 0 and others contribute Y total:\nMy payoff = 20 - 0 + 0.75Y = 20 + 0.75Y\n\nIf I contribute 20 and others contribute Y total:\nMy payoff = 20 - 20 + 0.75(20 + Y) = 0 + 15 + 0.75Y = 15 + 0.75Y\n\nThe difference is 5 tokens in favor of contributing 0.</think>```json\n{\n  \"contribution\": 0,\n  \"justification\": \"Contributing costs me 1 token but only returns 0.75 tokens to myself, so any contribution reduces my payoff.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 433,
+    "prompt_tokens": 217,
+    "total_tokens": 650,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 0,
+  "justification": "Contributing costs me 1 token but only returns 0.75 tokens to myself, so any contribution reduces my payoff.",
+  "trial": 21,
+  "agent": 1,
+  "timestamp": "2026-11-03T00:55:57.473141+00:00"
+}

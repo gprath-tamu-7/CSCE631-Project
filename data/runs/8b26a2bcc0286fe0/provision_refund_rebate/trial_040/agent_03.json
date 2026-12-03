@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund_rebate",
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": 120,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 10 participants,\nincluding you. The funding threshold is 120 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 120, the project is funded. Every participant receives a benefit of 60 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 60. When funded, you also receive an excess rebate equal to (your contribution / C) * (C - 120), which is added to your final payoff.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this game carefully.\n\nKey parameters:\n- 10 participants, each with 20 tokens\n- Threshold: 120 tokens\n- If funded: each gets 60 tokens benefit\n- Rebate formula: (my contribution / C) * (C - 120)\n\nIf the project is funded:\nMy payoff = 20 - my_contribution + 60 + (my_contribution / C) * (C - 120)\n         = 80 - my_contribution + (my_contribution / C) * (C - 120)\n\nLet me think about equilibria:\n- If everyone contributes 12, C = 120, everyone gets 80 - 12 = 68\n- If everyone contributes 0, C = 0, everyone gets 20\n- The project creates value: 10 × 60 = 600 tokens benefit vs 120 cost, net gain of 480\n\nStrategic considerations:\n1. If I believe others will contribute at least 120, I should contribute 0 and free-ride (get 80)\n2. If I believe others will contribute less than 100, I probably can't save it alone\n3. If I believe others will contribute around 100-119, my contribution matters\n\nThe symmetric Nash equilibrium where everyone contributes equally:\nIf everyone contributes x, then C = 10x\nFor funding: 10x ≥ 120, so x ≥ 12\n\nAt x = 12 (minimum for funding with equal contributions):\nPayoff = 80 - 12 + 0 = 68\n\nIf I deviate to 0 when others contribute 12:\nC = 108, project fails, I get 20 (worse!)\n\nIf everyone contributes 12 and project funds at exactly 120, deviating down causes failure.\n\nActually, contributing 12 seems like a focal point - it's the equal-share minimum to reach the threshold.\n\nLet me contribute 12.</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing 12 (equal share of the 120 threshold) balances the risk of project failure if others contribute similarly while avoiding over-contribution.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 516,
+    "prompt_tokens": 291,
+    "total_tokens": 807,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing 12 (equal share of the 120 threshold) balances the risk of project failure if others contribute similarly while avoiding over-contribution.",
+  "trial": 40,
+  "agent": 3,
+  "timestamp": "2026-11-27T04:42:15.578154+00:00"
+}

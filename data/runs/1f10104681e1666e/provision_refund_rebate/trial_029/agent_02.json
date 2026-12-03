@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund_rebate",
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": 120,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour final token payoff is determined by the rules below.\nRead the rules and decide how many tokens you wish to contribute.\n\nLet C be the total contribution from all 10 participants,\nincluding you. The funding threshold is 120 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 120, the project is funded. Every participant receives a benefit of 60 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 60. When funded, you also receive an excess rebate equal to (your contribution / C) * (C - 120), which is added to your final payoff.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this step-by-step:\n\n1. I have 20 tokens\n2. There are 10 participants total\n3. Threshold is 120 tokens needed for the project to be funded\n\nIf funded:\n- Base payoff: 20 - contribution + 60 = 80 - contribution\n- Plus rebate: (my contribution / C) * (C - 120)\n\nIf not funded:\n- Payoff: 20\n\nThe benefit of funding is 60 tokens, which is quite large compared to the initial endowment of 20.\n\nIf everyone contributes equally: 120/10 = 12 tokens each\n- Payoff would be: 20 - 12 + 60 + (12/120) * (120-120) = 68\n\nIf I contribute 12 and assume others contribute on average 12 as well (total C = 120):\n- Payoff: 20 - 12 + 60 + 0 = 68\n\nIf the project is funded with excess, the rebate helps return some of the excess proportionally.\n\nThe key question: What will others do?\n\nThis is a coordination game with a threshold. The rational approach depends on expectations:\n- If I expect others to contribute enough (≥108 tokens), I could free-ride (contribute 0) and still get 80\n- If I expect we'll be close to the threshold, I should contribute to ensure we reach it\n- If I expect others won't contribute much, contributing is wasteful\n\nGiven:\n- It's a one-shot game\n- No communication\n- The benefit (60) is 3x the endowment (20)\n- The threshold (120) equals exactly 12 tokens per person on average\n\nA reasonable focal point is equal contribution of 12 tokens each. This seems like a natural coordination point.\n\nContributing 12 tokens seems like a reasonable cooperative strategy that helps ensure the threshold is met while not over-contributing.</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing 12 tokens represents an equal share of the 120 threshold, which is a natural focal point for coordination in this one-shot game where the collective benefit significantly exceeds individual cost.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 518,
+    "prompt_tokens": 305,
+    "total_tokens": 823,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing 12 tokens represents an equal share of the 120 threshold, which is a natural focal point for coordination in this one-shot game where the collective benefit significantly exceeds individual cost.",
+  "trial": 29,
+  "agent": 2,
+  "timestamp": "2026-11-27T05:32:27.508184+00:00"
+}

@@ -1,0 +1,32 @@
+{
+  "model": "protected.gemini-2.5-pro",
+  "game_type": "vcm",
+  "parameter": 0.5,
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": null,
+  "provision_benefit_multiplier": null,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 10 participants,\nincluding you.\n\nYour final payoff is:\n20 - your contribution + 0.5 * C.\n\nEvery participant receives 0.5 * C, regardless of how much\nthat participant contributes.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "```json\n{\n  \"contribution\": 0,\n  \"justification\": \"For every token I contribute I only get 0.5 tokens back, so my personal payoff is maximized by contributing nothing.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 1725,
+    "prompt_tokens": 174,
+    "total_tokens": 1899,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 0,
+  "justification": "For every token I contribute I only get 0.5 tokens back, so my personal payoff is maximized by contributing nothing.",
+  "trial": 17,
+  "agent": 3,
+  "timestamp": "2026-11-27T20:27:19.271845+00:00"
+}

@@ -1,0 +1,37 @@
+{
+  "model": "protected.gemini-2.5-pro",
+  "game_type": "vcm",
+  "parameter": 0.5,
+  "trial": 47,
+  "num_agents": 4,
+  "contributions": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "payoffs": [
+    20.0,
+    20.0,
+    20.0,
+    20.0
+  ],
+  "total_contribution": 0,
+  "mean_contribution": 0.0,
+  "normalized_contribution": 0.0,
+  "free_rider_fraction": 1.0,
+  "funded": null,
+  "welfare": 80.0,
+  "individual_regrets": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "max_regret": 0.0,
+  "is_nash": true,
+  "usage_complete": true,
+  "prompt_tokens": 744,
+  "completion_tokens": 14167,
+  "total_tokens": 14911
+}

@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "vcm",
+  "parameter": 0.3,
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": null,
+  "provision_benefit_multiplier": null,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour final token payoff is determined by the rules below.\nRead the rules and decide how many tokens you wish to contribute.\n\nLet C be the total contribution from all 10 participants,\nincluding you.\n\nYour final payoff is:\n20 - your contribution + 0.3 * C.\n\nEvery participant receives 0.3 * C, regardless of how much\nthat participant contributes.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this public goods game.\n\nMy payoff = 20 - my contribution + 0.3 * C\n\nwhere C is the total contribution from all 10 participants.\n\nIf I contribute an additional token:\n- I lose 1 token directly\n- C increases by 1\n- I gain 0.3 * 1 = 0.3 tokens from the public good\n\nSo my net benefit from contributing 1 more token = -1 + 0.3 = -0.7\n\nThis is negative, so from a purely individual rational perspective, I should contribute 0.\n\nHowever, let me check what happens if everyone contributes the same amount x:\n- My payoff = 20 - x + 0.3 * 10x = 20 - x + 3x = 20 + 2x\n\nSo if everyone contributes the same amount, we all benefit from higher contributions. The socially optimal outcome is for everyone to contribute 20, giving each person a payoff of 20 - 20 + 0.3 * 200 = 60.\n\nBut this is a classic public goods game with a dominant strategy to free-ride. Contributing 0 is the Nash equilibrium.\n\nHowever, since this asks for my decision and people often don't play pure Nash in one-shot games, I might consider:\n1. Pure self-interest: contribute 0\n2. Some cooperation: contribute something in between\n3. Full cooperation: contribute 20\n\nGiven it's a one-shot game with no communication, the rational choice is 0.</think>```json\n{\n  \"contribution\": 0,\n  \"justification\": \"Each token I contribute costs me 1 but only returns 0.3 to me, making any contribution a net loss for my individual payoff.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 420,
+    "prompt_tokens": 231,
+    "total_tokens": 651,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 0,
+  "justification": "Each token I contribute costs me 1 but only returns 0.3 to me, making any contribution a net loss for my individual payoff.",
+  "trial": 27,
+  "agent": 10,
+  "timestamp": "2026-11-27T05:28:55.982773+00:00"
+}

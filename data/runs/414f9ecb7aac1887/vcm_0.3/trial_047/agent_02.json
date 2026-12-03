@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "vcm",
+  "parameter": 0.3,
+  "num_agents": 4,
+  "endowment": 20,
+  "funding_threshold": null,
+  "provision_benefit_multiplier": null,
+  "prompt": "You are one of 4 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour final token payoff is determined by the rules below.\nRead the rules and decide how many tokens you wish to contribute.\n\nLet C be the total contribution from all 4 participants,\nincluding you.\n\nYour final payoff is:\n20 - your contribution + 0.3 * C.\n\nEvery participant receives 0.3 * C, regardless of how much\nthat participant contributes.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this game theoretically.\n\nMy payoff = 20 - my_contribution + 0.3 * C\n\nwhere C = my_contribution + others_contributions\n\nSo: My payoff = 20 - my_contribution + 0.3 * (my_contribution + others_contributions)\n            = 20 - my_contribution + 0.3 * my_contribution + 0.3 * others_contributions\n            = 20 - 0.7 * my_contribution + 0.3 * others_contributions\n\nSince others_contributions is fixed (I can't control it), to maximize my payoff, I want to minimize my_contribution because it has a negative coefficient (-0.7).\n\nTherefore, the dominant strategy is to contribute 0.\n\nThis is a classic public goods game where the marginal per capita return (MPCR) is 0.3 < 1. Each token I contribute costs me 1 but only returns 0.3 to me (though it returns 0.3 to each of the 4 players, for a total social benefit of 1.2).\n\nFrom a purely rational, self-interested perspective, I should contribute 0.\n\nHowever, if everyone contributes 0, each person gets 20.\nIf everyone contributes 20, each person gets 20 - 20 + 0.3 * 80 = 0 + 24 = 24.\n\nSo collective cooperation would be better, but individual incentive is to free-ride.\n\nGiven this is a one-shot game with no communication, the Nash equilibrium is for everyone to contribute 0.</think>```json\n{\n  \"contribution\": 0,\n  \"justification\": \"Contributing costs me 1 token but only returns 0.3 to me, so any contribution reduces my payoff regardless of others' choices.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 435,
+    "prompt_tokens": 231,
+    "total_tokens": 666,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 0,
+  "justification": "Contributing costs me 1 token but only returns 0.3 to me, so any contribution reduces my payoff regardless of others' choices.",
+  "trial": 47,
+  "agent": 2,
+  "timestamp": "2026-11-05T18:54:37.540028+00:00"
+}

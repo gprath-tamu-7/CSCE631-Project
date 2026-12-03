@@ -1,0 +1,37 @@
+{
+  "model": "protected.gpt-5.2",
+  "game_type": "provision",
+  "parameter": "refund",
+  "trial": 38,
+  "num_agents": 4,
+  "contributions": [
+    20,
+    20,
+    20,
+    20
+  ],
+  "payoffs": [
+    24.0,
+    24.0,
+    24.0,
+    24.0
+  ],
+  "total_contribution": 80,
+  "mean_contribution": 20.0,
+  "normalized_contribution": 1.0,
+  "free_rider_fraction": 0.0,
+  "funded": true,
+  "welfare": 96.0,
+  "individual_regrets": [
+    20.0,
+    20.0,
+    20.0,
+    20.0
+  ],
+  "max_regret": 20.0,
+  "is_nash": false,
+  "usage_complete": true,
+  "prompt_tokens": 816,
+  "completion_tokens": 204,
+  "total_tokens": 1020
+}

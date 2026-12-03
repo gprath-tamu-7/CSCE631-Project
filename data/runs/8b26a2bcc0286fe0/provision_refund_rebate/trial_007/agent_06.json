@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund_rebate",
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": 120,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 10 participants,\nincluding you. The funding threshold is 120 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 120, the project is funded. Every participant receives a benefit of 60 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 60. When funded, you also receive an excess rebate equal to (your contribution / C) * (C - 120), which is added to your final payoff.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this game carefully.\n\nKey facts:\n- 10 participants, each with 20 tokens\n- Threshold: 120 tokens\n- If funded: each gets 60 tokens + rebate proportional to contribution\n- My payoff if funded: 20 - contribution + 60 + (contribution/C) * (C - 120)\n- My payoff if not funded: 20\n\nLet me think about the equilibrium. If the project is funded with total C ≥ 120:\nMy payoff = 80 - contribution + (contribution/C) * (C - 120)\n           = 80 - contribution + contribution*(C-120)/C\n           = 80 - contribution*[1 - (C-120)/C]\n           = 80 - contribution*[C - C + 120]/C\n           = 80 - contribution*120/C\n\nIf C = 120 exactly, my payoff = 80 - contribution*1 = 80 - contribution\nSo I'd want to contribute 0.\n\nIf C > 120, say C = 150:\nMy payoff = 80 - contribution*120/150 = 80 - 0.8*contribution\nStill better to contribute 0.\n\nSo if I believe the project will be funded, I should contribute 0 (free ride).\n\nIf the project won't be funded, I get 20 regardless.\n\nThe critical question: will others contribute enough?\n\nIf everyone thinks rationally like this, no one contributes, project fails, everyone gets 20.\nBut if the project funds at exactly 120, everyone gets 80, which is better!\n\nThis is a coordination game. If I expect others to contribute 120+ total, I contribute 0.\nIf I expect others to contribute less than 120, I need to decide if it's worth contributing to push it over.\n\nGiven this is anonymous and one-shot, the rational Nash equilibrium is everyone contributes 0.\nThere's a cooperative outcome at C=120 (each giving 12, yielding 68), but that's unstable—any individual deviating to 0 nets 80 instead. This free-rider incentive means I should expect widespread low contributions in a one-shot anonymous setting.\n\nIf the group fails to coordinate and C stays below 120, my best bet is still 0, since the project fails anyway and I keep my full 20. Some players might still try to anchor around the fair split of 12, hoping others match them.\n\n</think>```json\n{\n  \"contribution\": 0,\n  \"justification\": \"If the project funds, I benefit equally regardless of my contribution due to the rebate structure making free-riding optimal; if it fails, I lose nothing.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 698,
+    "prompt_tokens": 291,
+    "total_tokens": 989,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 0,
+  "justification": "If the project funds, I benefit equally regardless of my contribution due to the rebate structure making free-riding optimal; if it fails, I lose nothing.",
+  "trial": 7,
+  "agent": 6,
+  "timestamp": "2026-11-27T04:01:49.268333+00:00"
+}

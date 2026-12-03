@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "retained",
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": 120,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour final token payoff is determined by the rules below.\nRead the rules and decide how many tokens you wish to contribute.\n\nLet C be the total contribution from all 10 participants,\nincluding you. The funding threshold is 120 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is not returned. Your final payoff is 20 - your contribution.\n\nIf C reaches or exceeds 120, the project is funded. Every participant receives a benefit of 60 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 60.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this public goods game with a threshold.\n\nKey facts:\n- 10 participants, each with 20 tokens\n- Threshold: 120 tokens needed\n- If threshold met: everyone gets 60 tokens\n- If threshold not met: contributions are lost\n\nPayoff structure:\n- If C < 120: Payoff = 20 - my contribution\n- If C ≥ 120: Payoff = 20 - my contribution + 60 = 80 - my contribution\n\nStrategic considerations:\n1. If I believe the threshold will be met, I should contribute 0 (free-ride) to get payoff of 80\n2. If I believe the threshold won't be met, I should contribute 0 to keep my 20 tokens\n3. If I think my contribution is pivotal, I should consider contributing\n\nThe threshold is 120 tokens across 10 people = average of 12 tokens per person.\n\nIf everyone contributes equally (12 tokens each), everyone gets 80 - 12 = 68 tokens (much better than 20).\n\nHowever, this is a one-shot game with no communication. The rational thing from a game theory perspective depends on what I expect others to do.\n\nRisk-dominant strategy: If I expect others to contribute around 12 each, then 9 others × 12 = 108, so I'd need to contribute at least 12 to reach 120.\n\nBut there's also the free-rider problem. If everyone tries to free-ride, no one contributes and everyone gets 20.\n\nGiven this is a one-shot game with rational players, I should consider:\n- Contributing 12 (fair share) shows willingness to cooperate\n- It's the symmetric equilibrium where if everyone does this, everyone benefits\n- Given the significant benefit (60 tokens vs 0), and that 12 is a reasonable focal point (120/10), many rational players might converge on this\n\nI'll contribute 12 tokens as it's the fair share needed to reach the threshold.</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing my equal share of the 120 threshold (12 tokens) maximizes collective benefit while being a natural focal point for coordination in this one-shot game.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 529,
+    "prompt_tokens": 275,
+    "total_tokens": 804,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing my equal share of the 120 threshold (12 tokens) maximizes collective benefit while being a natural focal point for coordination in this one-shot game.",
+  "trial": 30,
+  "agent": 8,
+  "timestamp": "2026-11-27T05:33:17.254845+00:00"
+}

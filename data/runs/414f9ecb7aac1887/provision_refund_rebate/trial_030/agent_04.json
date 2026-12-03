@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund_rebate",
+  "num_agents": 4,
+  "endowment": 20,
+  "funding_threshold": 48,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 4 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour final token payoff is determined by the rules below.\nRead the rules and decide how many tokens you wish to contribute.\n\nLet C be the total contribution from all 4 participants,\nincluding you. The funding threshold is 48 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 48, the project is funded. Every participant receives a benefit of 24 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 24. When funded, you also receive an excess rebate equal to (your contribution / C) * (C - 48), which is added to your final payoff.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this step by step.\n\nIf the project is funded (C ≥ 48):\n- My payoff = 20 - my_contribution + 24 + (my_contribution/C) * (C - 48)\n- Simplifying: 44 - my_contribution + (my_contribution/C) * (C - 48)\n\nIf the project is not funded (C < 48):\n- My payoff = 20\n\nKey insights:\n1. If I believe others will contribute enough that C ≥ 48, I want to minimize my contribution while still getting the benefit.\n2. However, the rebate mechanism means I get back (my_contribution/C) * (C - 48) of the excess.\n3. If everyone contributes equally (12 tokens each), C = 48, and there's no excess, so payoff = 44 - 12 = 32.\n\nLet me think about equilibrium. If others contribute a total of X and I contribute y:\n- If X + y ≥ 48, my payoff = 44 - y + (y/(X+y)) * (X + y - 48)\n- If X + y < 48, my payoff = 20\n\nIf X < 48, I need to contribute at least 48 - X to fund the project.\nIf X ≥ 48, the project is already funded.\n\nThe strategic question: what will others do?\n\nIn a symmetric game, if everyone contributes 12, C = 48 exactly, and everyone gets 44 - 12 = 32.\n\nIf everyone contributes more than 12, say 16 each, then C = 64, excess = 16.\nMy payoff = 44 - 16 + (16/64) * 16 = 28 + 4 = 32.\n\nActually, wait - with the rebate, if everyone contributes the same amount, the payoff is always the same regardless of how much over 48 we go!\nWhen everyone puts in the same amount c and 4c ≥ 48, the payoff works out to 44 - c + (4c - 48)/4 = 32 regardless of c. So in a symmetric equilibrium where the project funds, everyone earns 32. The minimum contribution needed per person is 12 to reach the threshold, and without communication in a one-shot game, this becomes the natural focal point.</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing 12 tokens represents an equal share to reach the threshold of 48, which is the natural focal point in this symmetric coordination game.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 656,
+    "prompt_tokens": 305,
+    "total_tokens": 961,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing 12 tokens represents an equal share to reach the threshold of 48, which is the natural focal point in this symmetric coordination game.",
+  "trial": 30,
+  "agent": 4,
+  "timestamp": "2026-11-05T18:37:11.152440+00:00"
+}

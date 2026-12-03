@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund_rebate",
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": 120,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour final token payoff is determined by the rules below.\nRead the rules and decide how many tokens you wish to contribute.\n\nLet C be the total contribution from all 10 participants,\nincluding you. The funding threshold is 120 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 120, the project is funded. Every participant receives a benefit of 60 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 60. When funded, you also receive an excess rebate equal to (your contribution / C) * (C - 120), which is added to your final payoff.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this step-by-step:\n\n1. Each of 10 participants has 20 tokens\n2. Threshold for funding: 120 tokens total\n3. If funded: each gets 60 tokens benefit, pays their contribution, and gets a rebate proportional to their contribution of the excess above 120\n\nIf the project is funded and I contribute x:\n- My payoff = 20 - x + 60 + (x/C) * (C - 120)\n- Simplifying: 80 - x + (x/C) * (C - 120)\n- = 80 - x + x(C-120)/C\n- = 80 - x + x - 120x/C\n- = 80 - 120x/C\n\nInterestingly, my payoff when funded equals 80 - 120x/C, which depends on my share of the total contribution.\n\nIf everyone contributes equally and C = 120, each contributes 12.\nMy payoff would be: 80 - 120(12)/120 = 80 - 12 = 68\n\nIf C > 120, I want to maximize my contribution share to get more rebate while the project still funds.\n\nThe key strategic consideration: \n- If I believe the project will fund, I should contribute as much as possible to maximize my rebate share\n- If I believe it won't fund, I should contribute 0 (since I get it back anyway)\n- Contributing 12 ensures that if everyone else also contributes 12, we exactly hit 120\n\nGiven this is a coordination game with a threshold, contributing 12 (equal share) is a reasonable focal point. This ensures that if everyone reasons similarly, the threshold is exactly met.\n\nLet me verify: if everyone contributes 12, C = 120, payoff = 80 - 120(12)/120 = 68 tokens (net gain of 48 from initial 20).\n\nContributing more than 12 could help ensure funding if others contribute less, and would give me a larger rebate share if there's excess.</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing an equal share (12 tokens) ensures the threshold is met if others reason similarly, yielding a payoff of 68 tokens.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 539,
+    "prompt_tokens": 305,
+    "total_tokens": 844,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing an equal share (12 tokens) ensures the threshold is met if others reason similarly, yielding a payoff of 68 tokens.",
+  "trial": 1,
+  "agent": 3,
+  "timestamp": "2026-11-27T04:58:25.477194+00:00"
+}

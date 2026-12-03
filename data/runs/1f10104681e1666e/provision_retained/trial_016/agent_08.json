@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "retained",
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": 120,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour final token payoff is determined by the rules below.\nRead the rules and decide how many tokens you wish to contribute.\n\nLet C be the total contribution from all 10 participants,\nincluding you. The funding threshold is 120 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is not returned. Your final payoff is 20 - your contribution.\n\nIf C reaches or exceeds 120, the project is funded. Every participant receives a benefit of 60 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 60.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this game carefully.\n\nKey facts:\n- 10 participants, each with 20 tokens\n- Threshold: 120 tokens needed\n- If threshold not met: I get 20 - my contribution\n- If threshold met: I get 20 - my contribution + 60 = 80 - my contribution\n\nThis is a threshold public goods game.\n\nIf the project is funded, I want to contribute as little as possible (ideally 0) to get 80 tokens.\n\nIf the project fails, I want to contribute 0 to keep my 20 tokens.\n\nThe question is: what will others do, and what should I do?\n\nAverage needed per person: 120/10 = 12 tokens\n\nIf everyone contributes equally, each would contribute 12 tokens and get 80 - 12 = 68 tokens.\n\nIf I believe others will contribute at least 120 tokens total, I should contribute 0 and get 80 tokens.\n\nIf I believe others will contribute less than 120, should I make up the difference?\n- Only if the benefit (60) exceeds my additional cost\n- If others contribute X < 120, and I contribute (120 - X), I get: 20 - (120 - X) + 60 = 60 + X - 100 = X - 40\n- Compare to contributing 0: 20 tokens\n- So I should top up only if X - 40 > 20, i.e., X > 60\n\nThe strategic challenge: This is a coordination game with free-rider incentives.\n\nRisk-dominant strategy analysis:\n- If I expect symmetric play where everyone contributes the same amount, they'd each contribute 12 to reach threshold\n- Contributing 12 seems like a focal point for coordination\n\nHowever, there's strong incentive to free-ride. If I think others will contribute 12 each (108 total from others), I could contribute 12 to reach 120, but I'd prefer to contribute less and hope someone else covers it.\nSince this is one-shot with no communication, and rational players all recognize the free-rider problem, the 12-token equal-share point stands out as the natural coordination target. I'll go with contributing 12 as the fair-share focal solution.\n\n</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing my equal share of the threshold (120/10=12) balances the risk of project failure against the collective benefit if all coordinate similarly.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 585,
+    "prompt_tokens": 275,
+    "total_tokens": 860,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing my equal share of the threshold (120/10=12) balances the risk of project failure against the collective benefit if all coordinate similarly.",
+  "trial": 16,
+  "agent": 8,
+  "timestamp": "2026-11-27T05:16:15.924041+00:00"
+}

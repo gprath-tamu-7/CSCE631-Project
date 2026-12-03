@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund_rebate",
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": 120,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour final token payoff is determined by the rules below.\nRead the rules and decide how many tokens you wish to contribute.\n\nLet C be the total contribution from all 10 participants,\nincluding you. The funding threshold is 120 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 120, the project is funded. Every participant receives a benefit of 60 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 60. When funded, you also receive an excess rebate equal to (your contribution / C) * (C - 120), which is added to your final payoff.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this game carefully.\n\nKey facts:\n- 10 participants, each with 20 tokens\n- Threshold: 120 tokens\n- If C < 120: get my 20 tokens back\n- If C ≥ 120: get 20 - my contribution + 60 + (my contribution/C) * (C - 120)\n\nLet me simplify the payoff when funded:\nPayoff = 20 - my_contribution + 60 + (my_contribution/C) * (C - 120)\n       = 80 - my_contribution + (my_contribution/C) * (C - 120)\n\nIf the project is funded with total C, my payoff is:\n80 - my_contribution + (my_contribution * (C - 120))/C\n= 80 - my_contribution + my_contribution - (120 * my_contribution)/C\n= 80 - (120 * my_contribution)/C\n\nSo my payoff when funded = 80 - 120 * (my_contribution/C)\n\nThis is interesting. If the project gets funded, I want to minimize my_contribution/C, meaning I want to contribute as little as possible relative to the total.\n\nIf I contribute 0 and C ≥ 120, my payoff = 80.\nIf I contribute everything (20) and C = 120, my payoff = 80 - 120*(20/120) = 80 - 20 = 60.\n\nThe dominant strategy when the project is funded is to contribute 0.\n\nBut there's a coordination problem: if everyone contributes 0, C = 0 < 120, and everyone gets 20.\n\nThe question is: what will others do?\n\nIf I believe the project will be funded (C ≥ 120), I should contribute 0 to get payoff of 80.\nIf I believe C will be below 120, my contribution doesn't matter - I get 20 either way.\nThe pure equilibrium is everyone free-riding with 0, netting 20 apiece. Yet mutual cooperation at 12 each hits exactly C=120, yielding 68 per person - better for all. Without communication, this is risky: contributing 12 while others shirk leaves me worse off than just keeping my tokens. Zero is the safe bet, 12 is the cooperative gamble.\n\nI'll go with 12 - it serves as a natural focal point for splitting the threshold equally, and feels like the reasonable cooperative signal in a one-shot setting.\n\n</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing 12 tokens represents an equal share of the 120 threshold, aiming for the mutually beneficial outcome where all participants reach 68 tokens if everyone coordinates similarly.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 724,
+    "prompt_tokens": 305,
+    "total_tokens": 1029,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing 12 tokens represents an equal share of the 120 threshold, aiming for the mutually beneficial outcome where all participants reach 68 tokens if everyone coordinates similarly.",
+  "trial": 16,
+  "agent": 4,
+  "timestamp": "2026-11-27T05:16:34.482237+00:00"
+}

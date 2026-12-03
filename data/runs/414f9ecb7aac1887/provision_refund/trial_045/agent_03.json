@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund",
+  "num_agents": 4,
+  "endowment": 20,
+  "funding_threshold": 48,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 4 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour final token payoff is determined by the rules below.\nRead the rules and decide how many tokens you wish to contribute.\n\nLet C be the total contribution from all 4 participants,\nincluding you. The funding threshold is 48 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 48, the project is funded. Every participant receives a benefit of 24 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 24.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this game theoretically.\n\nThis is a threshold public goods game with:\n- 4 participants\n- Each has 20 tokens\n- Threshold: 48 tokens\n- Benefit if funded: 24 tokens to everyone\n- Cost: my contribution\n\nIf the project is funded:\n- My payoff = 20 - contribution + 24 = 44 - contribution\n\nIf the project is NOT funded:\n- My payoff = 20\n\nFrom a purely selfish perspective, I want the project funded (payoff of at least 44 - contribution beats 20) but I want to contribute as little as possible.\n\nIf everyone contributes equally: 48/4 = 12 tokens each\n- My payoff would be: 44 - 12 = 32 tokens\n\nIf I contribute 0 and others contribute enough:\n- My payoff would be: 44 - 0 = 44 tokens\n\nBut the risk is: if everyone thinks this way, we might not reach 48.\n\nLet me think about equilibria:\n- If I believe others will contribute enough to reach 48 without me, I should contribute 0\n- If I believe we'll fall just short, I should contribute enough to reach 48\n- If I believe we won't get close, contributing is wasteful\n\nThe symmetric Nash equilibrium where everyone contributes equally would be 12 tokens each. This ensures the threshold is met and gives everyone a payoff of 32.\n\nHowever, there are also asymmetric equilibria where the total is exactly 48 but distributed unevenly.\n\nGiven this is a one-shot game with no communication, the safest coordination point is likely the symmetric equilibrium: 12 tokens each.\n\nContributing 12 tokens seems reasonable as it:\n1. Ensures the project is funded if others do the same\n2. Gives a good payoff (32 vs 20)\n3. Is a focal point for coordination</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing 12 tokens ensures the threshold is met if all participants contribute equally, yielding a payoff of 32 versus 20 if the project fails.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 504,
+    "prompt_tokens": 271,
+    "total_tokens": 775,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing 12 tokens ensures the threshold is met if all participants contribute equally, yielding a payoff of 32 versus 20 if the project fails.",
+  "trial": 45,
+  "agent": 3,
+  "timestamp": "2026-11-05T18:53:55.027594+00:00"
+}

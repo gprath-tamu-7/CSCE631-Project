@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "vcm",
+  "parameter": 0.3,
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": null,
+  "provision_benefit_multiplier": null,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 10 participants,\nincluding you.\n\nYour final payoff is:\n20 - your contribution + 0.3 * C.\n\nEvery participant receives 0.3 * C, regardless of how much\nthat participant contributes.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this public goods game.\n\nMy payoff = 20 - my_contribution + 0.3 * C\nwhere C = total contributions from all 10 participants\n\nIf I contribute x, then C = x + (contributions from others)\n\nLet's say others contribute a total of S.\nThen C = x + S\n\nMy payoff = 20 - x + 0.3(x + S)\n         = 20 - x + 0.3x + 0.3S\n         = 20 - 0.7x + 0.3S\n\nSince S is fixed (independent of my choice), to maximize my payoff, I need to minimize 0.7x.\nThis means I should set x = 0.\n\nFrom a pure individual rationality perspective:\n- Each token I contribute costs me 1 token\n- Each token I contribute gives me back 0.3 tokens\n- Net loss per token contributed: 0.7 tokens\n\nSo the dominant strategy is to contribute 0.\n\nThis is a classic public goods game where the socially optimal solution would be for everyone to contribute their full endowment (since total welfare would be maximized), but the individual rational strategy is to free-ride and contribute nothing.\n\nThe answer is 0.</think>```json\n{\n  \"contribution\": 0,\n  \"justification\": \"Each token I contribute costs me 1 but only returns 0.3 to me, so contributing nothing maximizes my individual payoff.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 350,
+    "prompt_tokens": 217,
+    "total_tokens": 567,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 0,
+  "justification": "Each token I contribute costs me 1 but only returns 0.3 to me, so contributing nothing maximizes my individual payoff.",
+  "trial": 2,
+  "agent": 3,
+  "timestamp": "2026-11-27T03:52:47.419928+00:00"
+}

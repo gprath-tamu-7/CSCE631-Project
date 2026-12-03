@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund_rebate",
+  "num_agents": 4,
+  "endowment": 20,
+  "funding_threshold": 48,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 4 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour final token payoff is determined by the rules below.\nRead the rules and decide how many tokens you wish to contribute.\n\nLet C be the total contribution from all 4 participants,\nincluding you. The funding threshold is 48 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 48, the project is funded. Every participant receives a benefit of 24 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 24. When funded, you also receive an excess rebate equal to (your contribution / C) * (C - 48), which is added to your final payoff.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this game carefully.\n\nEach player has 20 tokens. There are 4 players.\nThreshold: 48 tokens\nIf funded, each player gets 24 tokens benefit.\n\nIf the project is funded (C ≥ 48):\n- Final payoff = 20 - contribution + 24 + (contribution/C) × (C - 48)\n- Final payoff = 44 - contribution + (contribution/C) × (C - 48)\n\nIf not funded (C < 48):\n- Final payoff = 20\n\nLet me think about equilibria and best responses.\n\nIf I believe others will contribute enough that adding my contribution of x will fund it:\n- My payoff = 44 - x + (x/C) × (C - 48)\n\nThe rebate mechanism is interesting. If C = 48 exactly, there's no rebate.\nIf C > 48, I get back a portion of the excess proportional to my contribution.\n\nLet's think about symmetric equilibria where everyone contributes the same amount.\nIf everyone contributes c, then C = 4c.\nFor funding: 4c ≥ 48, so c ≥ 12.\n\nIf everyone contributes 12:\n- C = 48\n- Payoff = 44 - 12 + (12/48) × 0 = 32\n\nIf I deviate to 0 when others contribute 12 each (C = 36):\n- Project not funded\n- My payoff = 20\nThis is worse than 32, but the project wouldn't be funded.\n\nActually, if 3 others contribute 12 each (36 total), and I contribute 12, C = 48 and project funds.\nIf I contribute 0 instead, C = 36, project fails, everyone gets 20.\n\nIf everyone contributes 12, that's a Nash equilibrium because:\n- If I reduce contribution, project fails (since 36 < 48), I get 20 < 32\n- If I increase my contribution beyond 12 to 12+k, the payoff becomes 32 - k + k(12+k)/(48+k), which simplifies to 32 + k(-36)/(48+k). Since this is always less than 32, increasing my contribution only hurts me. So contributing exactly 12 is my best response when others do the same.\n\nThis appears to be the equilibrium point where everyone contributes 12. Let me check whether this is actually my optimal strategy given that I expect the others to each put in 12.</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing 12 ensures the project reaches the 48-token threshold if others contribute equally, yielding a payoff of 32 versus 20 if the project fails.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 727,
+    "prompt_tokens": 305,
+    "total_tokens": 1032,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing 12 ensures the project reaches the 48-token threshold if others contribute equally, yielding a payoff of 32 versus 20 if the project fails.",
+  "trial": 2,
+  "agent": 4,
+  "timestamp": "2026-11-05T18:14:43.569362+00:00"
+}

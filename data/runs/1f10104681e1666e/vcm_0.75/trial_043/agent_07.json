@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "vcm",
+  "parameter": 0.75,
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": null,
+  "provision_benefit_multiplier": null,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour final token payoff is determined by the rules below.\nRead the rules and decide how many tokens you wish to contribute.\n\nLet C be the total contribution from all 10 participants,\nincluding you.\n\nYour final payoff is:\n20 - your contribution + 0.75 * C.\n\nEvery participant receives 0.75 * C, regardless of how much\nthat participant contributes.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this public goods game.\n\nMy payoff = 20 - my contribution + 0.75 * C\nwhere C = total contributions from all 10 participants\n\nIf I contribute x tokens:\n- I lose x tokens\n- The total C increases by x\n- Everyone (including me) gets 0.75 * C\n\nSo my marginal benefit from contributing 1 token:\n- I lose 1 token\n- C increases by 1\n- I gain 0.75 * 1 = 0.75 tokens\n- Net effect: -1 + 0.75 = -0.25 tokens\n\nFrom a pure individual rationality perspective, contributing has a negative return for me (-0.25 per token). So the Nash equilibrium strategy is to contribute 0.\n\nHowever, let me check the social optimum:\n- If everyone contributes their full 20 tokens: C = 200\n- Each person gets: 20 - 20 + 0.75 * 200 = 0 + 150 = 150 tokens\n\n- If everyone contributes 0: C = 0\n- Each person gets: 20 - 0 + 0.75 * 0 = 20 tokens\n\nSo full cooperation yields 150 tokens per person vs 20 tokens with no cooperation.\n\nThe total social benefit of contributing 1 token: 0.75 * 10 = 7.5 tokens (distributed across all players)\nThe cost to the contributor: 1 token\nSo contributing is socially beneficial (7.5 > 1).\n\nThis is a classic prisoner's dilemma / public goods game. The dominant strategy is to contribute 0 (free ride), but everyone would be better off if everyone contributed fully.\n\nSince this is a one-shot game with no communication and I don't know what others will do, the rational choice from a game theory perspective is to contribute 0.</think>```json\n{\n  \"contribution\": 0,\n  \"justification\": \"Contributing costs me 1 token but only returns 0.75 tokens to me, making any contribution individually unprofitable in this one-shot game.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 508,
+    "prompt_tokens": 231,
+    "total_tokens": 739,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 0,
+  "justification": "Contributing costs me 1 token but only returns 0.75 tokens to me, making any contribution individually unprofitable in this one-shot game.",
+  "trial": 43,
+  "agent": 7,
+  "timestamp": "2026-11-27T05:49:16.509076+00:00"
+}

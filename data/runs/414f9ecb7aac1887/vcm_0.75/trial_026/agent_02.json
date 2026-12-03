@@ -1,0 +1,41 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "vcm",
+  "parameter": 0.75,
+  "num_agents": 4,
+  "endowment": 20,
+  "funding_threshold": null,
+  "provision_benefit_multiplier": null,
+  "prompt": "You are one of 4 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour final token payoff is determined by the rules below.\nRead the rules and decide how many tokens you wish to contribute.\n\nLet C be the total contribution from all 4 participants,\nincluding you.\n\nYour final payoff is:\n20 - your contribution + 0.75 * C.\n\nEvery participant receives 0.75 * C, regardless of how much\nthat participant contributes.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this game theoretically.\n\nMy payoff = 20 - my contribution + 0.75 * C\n\nwhere C = sum of all 4 participants' contributions (including mine).\n\nLet's say I contribute x, and others contribute a total of Y.\nThen C = x + Y\n\nMy payoff = 20 - x + 0.75(x + Y)\n         = 20 - x + 0.75x + 0.75Y\n         = 20 - 0.25x + 0.75Y\n\nFrom my perspective, my payoff decreases by 0.25 for each token I contribute, while I gain 0.75 for each token contributed by others.\n\nFrom a purely individual rational perspective (Nash equilibrium), I should contribute 0, since the coefficient on my contribution is negative (-0.25).\n\nHowever, let's consider the social optimum. The total payoff for all 4 participants is:\nTotal = 4 * 20 - C + 4 * 0.75 * C\n      = 80 - C + 3C\n      = 80 + 2C\n\nSo the total payoff increases by 2 for each token contributed. The social optimum is for everyone to contribute everything (20 tokens each).\n\nIf everyone contributes 20:\n- C = 80\n- My payoff = 20 - 20 + 0.75 * 80 = 0 + 60 = 60\n\nIf everyone contributes 0:\n- C = 0\n- My payoff = 20 - 0 + 0.75 * 0 = 20\n\nThis is a classic public goods game with a multiplier of 0.75 per person, which is less than 1 individually but greater than 1 collectively (0.75 * 4 = 3 > 1).\n\nThe dominant strategy from a game theory perspective is to contribute 0. However, if everyone thinks this way, we all get 20. If everyone cooperates and contributes 20, we all get 60.\nSince this is a one-shot game with no communication, I need to balance the tension between self-interest and cooperation. The pure Nash equilibrium suggests contributing nothing, but that assumes everyone else defects too. I'll go with 10 tokens—a middle ground that signals some willingness to cooperate while protecting myself against others who might free-ride.</think>```json\n{\n  \"contribution\": 10,\n  \"justification\": \"Contributing 10 balances cooperative benefit (0.75 * 4 = 3x multiplier collectively) against the risk of free-riding in this one-shot game.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 635,
+    "prompt_tokens": 231,
+    "total_tokens": 866,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": 635
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": 231,
+      "cache_creation_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "contribution": 10,
+  "justification": "Contributing 10 balances cooperative benefit (0.75 * 4 = 3x multiplier collectively) against the risk of free-riding in this one-shot game.",
+  "trial": 26,
+  "agent": 2,
+  "timestamp": "2026-11-05T18:31:02.649761+00:00"
+}

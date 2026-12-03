@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund",
+  "num_agents": 4,
+  "endowment": 20,
+  "funding_threshold": 48,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 4 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 4 participants,\nincluding you. The funding threshold is 48 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 48, the project is funded. Every participant receives a benefit of 24 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 24.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this step-by-step:\n\n1. There are 4 participants, each with 20 tokens\n2. Threshold for funding: 48 tokens total\n3. If funded: everyone gets 24 tokens benefit\n4. My payoff if funded: 20 - my_contribution + 24 = 44 - my_contribution\n5. My payoff if not funded: 20\n\nKey insights:\n- If the project is funded, I want to contribute as little as possible (since I get 24 regardless)\n- But if everyone thinks this way, no one contributes and the project fails\n- The benefit (24) exceeds the average required contribution per person (48/4 = 12)\n- So if everyone contributes 12, everyone ends up with 20 - 12 + 24 = 32 tokens (much better than 20)\n\nWhat should I assume about others?\n- If I assume others contribute 0, I'd need to contribute 48 myself (losing 48-24 = 24 net), getting only 20-48+24 = -4, which is worse than 20\n- If I assume 3 others each contribute 12, that's 36 tokens, so I'd need 12 more to reach 48\n- If I contribute 12 when others contribute 36 total, I get 20-12+24 = 32\n- If I contribute 0 when others contribute 36 total, project fails, I get 20\n\nThe symmetric Nash equilibrium where everyone contributes equally would be 12 each.\n\nBut there's a risk: if others don't contribute enough, my contribution is wasted (though returned).\n\nGiven this is a one-shot game with rational players who understand the mutual benefit, contributing 12 (the fair share) seems reasonable. This creates the best collective outcome and is the focal point.\n\nContributing 0 is risky - if everyone does this, we all get only 20 instead of 32.</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing my equal share (48/4=12) maximizes collective welfare and gives me 32 tokens if others do similarly, which is the natural focal point in this coordination game.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 523,
+    "prompt_tokens": 257,
+    "total_tokens": 780,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing my equal share (48/4=12) maximizes collective welfare and gives me 32 tokens if others do similarly, which is the natural focal point in this coordination game.",
+  "trial": 37,
+  "agent": 3,
+  "timestamp": "2026-11-03T01:13:09.391105+00:00"
+}

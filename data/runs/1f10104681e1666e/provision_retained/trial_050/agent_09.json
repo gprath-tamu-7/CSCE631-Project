@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "retained",
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": 120,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour final token payoff is determined by the rules below.\nRead the rules and decide how many tokens you wish to contribute.\n\nLet C be the total contribution from all 10 participants,\nincluding you. The funding threshold is 120 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is not returned. Your final payoff is 20 - your contribution.\n\nIf C reaches or exceeds 120, the project is funded. Every participant receives a benefit of 60 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 60.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this public goods game with a threshold.\n\nKey facts:\n- 10 participants, each with 20 tokens\n- Threshold: 120 tokens needed\n- If threshold met: everyone gets 60 tokens\n- If threshold not met: lose your contribution\n\nPayoff analysis:\n- If funded: 20 - contribution + 60 = 80 - contribution\n- If not funded: 20 - contribution\n\nThe threshold is 120 tokens across 10 people, so on average 12 tokens per person.\n\nThis is a coordination game. The socially optimal outcome is for the project to be funded (everyone nets 80 - contribution vs at most 20).\n\nIf everyone contributes equally: 120/10 = 12 tokens each\nPayoff if everyone contributes 12: 80 - 12 = 68 tokens\n\nIf I believe others will contribute around 12 each (108 total from 9 others), I should contribute at least 12 to reach the threshold.\n\nHowever, there's a free-rider incentive. If I believe the threshold will be met without me contributing much, I could contribute less. But if everyone thinks this way, the project fails.\n\nThe rational symmetric equilibrium would be around 12 tokens per person. Contributing 12 seems like a reasonable focal point - it's the \"fair share\" to reach exactly 120.\n\nI'll contribute 12 tokens as it represents an equal share toward the threshold.</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing 12 tokens represents an equal share of the 120-token threshold, maximizing collective benefit while fairly distributing the cost.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 391,
+    "prompt_tokens": 275,
+    "total_tokens": 666,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing 12 tokens represents an equal share of the 120-token threshold, maximizing collective benefit while fairly distributing the cost.",
+  "trial": 50,
+  "agent": 9,
+  "timestamp": "2026-11-27T05:58:40.188253+00:00"
+}

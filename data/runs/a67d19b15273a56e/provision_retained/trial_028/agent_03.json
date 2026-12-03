@@ -1,0 +1,32 @@
+{
+  "model": "protected.gemini-2.5-pro",
+  "game_type": "provision",
+  "parameter": "retained",
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": 120,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 10 participants,\nincluding you. The funding threshold is 120 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is not returned. Your final payoff is 20 - your contribution.\n\nIf C reaches or exceeds 120, the project is funded. Every participant receives a benefit of 60 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 60.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "```json\n{\n  \"contribution\": 15,\n  \"justification\": \"This contribution is higher than the 'fair share' of 12 to compensate for others who might contribute less, thus increasing the likelihood of reaching the highly profitable success threshold for everyone.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 3677,
+    "prompt_tokens": 223,
+    "total_tokens": 3900,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 15,
+  "justification": "This contribution is higher than the 'fair share' of 12 to compensate for others who might contribute less, thus increasing the likelihood of reaching the highly profitable success threshold for everyone.",
+  "trial": 28,
+  "agent": 3,
+  "timestamp": "2026-11-27T20:40:42.638092+00:00"
+}

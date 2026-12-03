@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-11-27T21:13:54.040440+00:00",
+  "exception_type": "BadRequestError",
+  "game_type": "provision",
+  "parameter": "refund",
+  "trial": 2,
+  "agent": 7
+}

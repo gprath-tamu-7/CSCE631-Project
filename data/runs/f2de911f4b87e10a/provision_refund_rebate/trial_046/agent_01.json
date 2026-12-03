@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund_rebate",
+  "num_agents": 4,
+  "endowment": 20,
+  "funding_threshold": 48,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 4 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 4 participants,\nincluding you. The funding threshold is 48 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 48, the project is funded. Every participant receives a benefit of 24 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 24. When funded, you also receive an excess rebate equal to (your contribution / C) * (C - 48), which is added to your final payoff.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this game carefully.\n\nEach player has 20 tokens. There are 4 players total.\nThreshold: 48 tokens\nIf funded, each player gets 24 tokens benefit.\n\nIf the project is funded (C ≥ 48):\n- My payoff = 20 - my_contribution + 24 + (my_contribution/C) * (C - 48)\n- This simplifies to: 44 - my_contribution + (my_contribution/C) * (C - 48)\n\nLet me think about the rebate mechanism more carefully:\n- If C = 48 exactly, rebate = 0, so payoff = 44 - my_contribution\n- If C > 48, I get back a proportional share of the excess\n\nIf everyone contributes equally: 48/4 = 12 tokens each\n- Payoff for each = 20 - 12 + 24 + 0 = 32\n\nIf I contribute 12 and assume others contribute 12 each (total = 48):\n- My payoff = 20 - 12 + 24 = 32\n\nIf I contribute less, say 0, and others contribute enough to reach 48:\n- Others need to contribute 48 total\n- My payoff = 20 - 0 + 24 = 44\n\nBut this is a coordination problem. If everyone tries to free-ride, the project fails.\n\nThe symmetric Nash equilibrium where everyone contributes equally would be 12 tokens each.\n\nHowever, given the rebate mechanism, if I expect total contributions to exceed 48, I want to contribute more to get a larger share of the rebate.\n\nBut the dominant concern is: will the threshold be met?\n\nGiven this is a one-shot game with no communication, the focal point is likely the equal contribution of 12 tokens each. Contributing 12 seems like a reasonable cooperative strategy that ensures the project succeeds if others think similarly.\n\nContributing less risks project failure. Contributing more might be wasteful unless I expect others to contribute significantly more than 12.\n12 tokens represents the fair share needed to guarantee success if everyone coordinates on the same amount.</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing 12 tokens represents an equal share of the 48-token threshold, balancing the risk of project failure against potential free-riding by others.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 558,
+    "prompt_tokens": 291,
+    "total_tokens": 849,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing 12 tokens represents an equal share of the 48-token threshold, balancing the risk of project failure against potential free-riding by others.",
+  "trial": 46,
+  "agent": 1,
+  "timestamp": "2026-11-03T01:23:26.946165+00:00"
+}

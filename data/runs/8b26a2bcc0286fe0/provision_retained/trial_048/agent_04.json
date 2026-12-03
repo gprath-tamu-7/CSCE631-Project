@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "retained",
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": 120,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 10 participants,\nincluding you. The funding threshold is 120 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is not returned. Your final payoff is 20 - your contribution.\n\nIf C reaches or exceeds 120, the project is funded. Every participant receives a benefit of 60 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 60.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me think through this step by step.\n\nThis is a threshold public goods game. Let me analyze the incentives:\n\nIf the project is funded (C ≥ 120):\n- My payoff = 20 - my contribution + 60 = 80 - my contribution\n- So I want to contribute as little as possible while still having the project funded\n\nIf the project is not funded (C < 120):\n- My payoff = 20 - my contribution\n- So I want to contribute 0\n\nThe key question is: what will others do?\n\nIf everyone contributes equally, we'd need 120/10 = 12 tokens each to reach the threshold.\n\nFrom a game theory perspective:\n- If I believe others will contribute enough (≥120 total), my best response is to contribute 0 (free ride)\n- If I believe others won't reach 120, my best response is also to contribute 0 (avoid wasted contribution)\n- The only case where I should contribute is if my contribution is pivotal\n\nHowever, this creates a coordination problem. If everyone thinks this way and contributes 0, we all get 20 instead of potentially getting 80-contribution.\n\nThe Nash equilibrium in pure strategies could be where no one contributes (everyone gets 20), or various asymmetric equilibria where exactly 120 is contributed by some subset.\n\nBut given:\n1. This is one-shot with no communication\n2. Everyone has the same incentives\n3. The symmetric fair contribution would be 12 each\n4. Contributing 12 gives payoff of 80-12=68 if others also contribute their share\n5. Contributing 0 when others contribute gives 80, but risks getting 20 if too many free ride\n\nA reasonable strategy is to contribute around the fair share (12) to help ensure the threshold is met, since 68 >> 20.\n\nLet me contribute 12 as a reasonable, symmetric contribution.</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing the symmetric fair share (12) to help reach the threshold, as the payoff if funded (68) far exceeds the risk of project failure (20).\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 504,
+    "prompt_tokens": 261,
+    "total_tokens": 765,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing the symmetric fair share (12) to help reach the threshold, as the payoff if funded (68) far exceeds the risk of project failure (20).",
+  "trial": 48,
+  "agent": 4,
+  "timestamp": "2026-11-27T04:51:27.825341+00:00"
+}

@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund_rebate",
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": 120,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 10 participants,\nincluding you. The funding threshold is 120 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 120, the project is funded. Every participant receives a benefit of 60 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 60. When funded, you also receive an excess rebate equal to (your contribution / C) * (C - 120), which is added to your final payoff.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this game carefully.\n\nKey facts:\n- 10 participants, each with 20 tokens\n- Threshold: 120 tokens\n- If C < 120: get my 20 tokens back (payoff = 20)\n- If C ≥ 120: payoff = 20 - my contribution + 60 + (my contribution/C) × (C - 120)\n\nIf funded, my payoff = 80 - my contribution + (my contribution/C) × (C - 120)\n\nLet me think about the equilibrium. If I expect others to contribute a total of X, and I contribute c:\n- If X + c < 120: I get 20\n- If X + c ≥ 120: I get 80 - c + (c/(X+c)) × (X + c - 120)\n\nThe rebate formula means: 80 - c + (c/(X+c)) × (X + c - 120) = 80 - c + c - 120c/(X+c) = 80 - 120c/(X+c)\n\nSo if funded: payoff = 80 - 120c/(X+c)\n\nThis is maximized when c is minimized (c = 0 gives payoff of 80).\n\nBut if everyone contributes 0, we get 20. If exactly 120 is contributed total, everyone gets 80 - 120c/120 = 80 - c.\n\nThe dominant strategy appears to be contributing 0 if you expect the threshold to be met, since the rebate doesn't fully compensate for contributions.\n\nHowever, if everyone thinks this way, no one contributes and everyone gets 20 instead of a potential 80.\n\nIf everyone contributes equally (12 tokens each), C = 120, and payoff = 80 - 120×12/120 = 80 - 12 = 68.\n\nThis is better than 20 but there's an incentive to free-ride. \n\nContributing 12 looks like a natural focal point, landing exactly at the threshold.\n\n</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing 12 tokens represents an equal share to exactly meet the 120 threshold, balancing the collective benefit against free-rider risk.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 543,
+    "prompt_tokens": 291,
+    "total_tokens": 834,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing 12 tokens represents an equal share to exactly meet the 120 threshold, balancing the collective benefit against free-rider risk.",
+  "trial": 47,
+  "agent": 4,
+  "timestamp": "2026-11-27T04:50:45.595217+00:00"
+}

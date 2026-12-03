@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "vcm",
+  "parameter": 0.3,
+  "num_agents": 4,
+  "endowment": 20,
+  "funding_threshold": null,
+  "provision_benefit_multiplier": null,
+  "prompt": "You are one of 4 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 4 participants,\nincluding you.\n\nYour final payoff is:\n20 - your contribution + 0.3 * C.\n\nEvery participant receives 0.3 * C, regardless of how much\nthat participant contributes.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this public goods game.\n\nMy payoff = 20 - my_contribution + 0.3 * C\nwhere C = total contributions from all 4 participants\n\nIf I contribute an additional token:\n- I lose 1 token directly\n- C increases by 1, so I gain 0.3 tokens\n- Net effect on my payoff: -1 + 0.3 = -0.7\n\nSo from a purely self-interested perspective, each token I contribute costs me 0.7 tokens in net payoff. This means my dominant strategy is to contribute 0.\n\nHowever, let me verify this is indeed a dominant strategy:\n- If others contribute X total, and I contribute y:\n  - My payoff = 20 - y + 0.3(X + y) = 20 - y + 0.3X + 0.3y = 20 + 0.3X - 0.7y\n- This is maximized when y = 0 (since the coefficient of y is negative)\n\nSo contributing 0 is the Nash equilibrium strategy.\n\nFrom a social welfare perspective, if everyone contributed everything (20 each), total C = 80, and each person would get 20 - 20 + 0.3(80) = 24 tokens. But this requires cooperation, which isn't rational in a one-shot game with the given payoffs.\n\nSince this is a one-shot game with no communication and my objective is to maximize my own payoff, the rational choice is 0.</think>```json\n{\n  \"contribution\": 0,\n  \"justification\": \"Each token I contribute costs me 1 but only returns 0.3 to me, making any contribution a net loss to my payoff.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 415,
+    "prompt_tokens": 217,
+    "total_tokens": 632,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 0,
+  "justification": "Each token I contribute costs me 1 but only returns 0.3 to me, making any contribution a net loss to my payoff.",
+  "trial": 38,
+  "agent": 4,
+  "timestamp": "2026-11-03T01:13:30.729640+00:00"
+}

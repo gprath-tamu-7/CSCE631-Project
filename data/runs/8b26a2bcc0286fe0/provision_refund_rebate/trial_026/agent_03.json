@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund_rebate",
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": 120,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 10 participants,\nincluding you. The funding threshold is 120 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 120, the project is funded. Every participant receives a benefit of 60 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 60. When funded, you also receive an excess rebate equal to (your contribution / C) * (C - 120), which is added to your final payoff.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me think through this game carefully.\n\nKey parameters:\n- 10 participants, each with 20 tokens\n- Threshold: 120 tokens\n- If funded: each gets 60 tokens benefit\n- Rebate formula: (my contribution / C) * (C - 120)\n\nIf the project is funded:\nMy payoff = 20 - my_contribution + 60 + (my_contribution / C) * (C - 120)\n         = 80 - my_contribution + (my_contribution / C) * (C - 120)\n\nIf everyone contributes equally to just meet threshold: 120/10 = 12 each\nPayoff = 80 - 12 + 0 = 68\n\nIf I contribute 0 and others contribute enough:\nPayoff = 80 - 0 = 80\n\nIf I contribute 20 and others contribute 100:\nC = 120\nPayoff = 80 - 20 + (20/120) * 0 = 60\n\nThe rebate mechanism is interesting - it returns excess contributions proportionally.\n\nThe dominant strategy analysis:\n- If the project won't be funded without me, I should contribute just enough to reach 120\n- If the project will be funded without me, I should contribute 0\n- If the project won't be funded even with me, I should contribute 0\n\nGiven symmetric reasoning, if everyone thinks this way, we get a coordination problem.\n\nThe symmetric equilibrium where everyone contributes equally to just meet threshold (12 each) gives everyone 68.\n\nBut there's strong incentive to free-ride. If I believe others will contribute 120 total, my best response is 0 (getting 80).\n\nHowever, if everyone thinks this way, we get 0 contributions and payoff of 20 each.\n\nGiven this is one-shot with no communication, I need to consider:\n1. Risk of under-contribution (project fails)\n2. Incentive to free-ride\n3. What rational players might actually choose\n\nA natural focal point is equal sharing at 12 each, which funds the project and yields 68 versus just 20 if it collapses. Still, committing 12 while others might shirk carries risk — a moderate amount around 10-12 signals cooperation without overexposing myself.\n\nI'll settle on 12, the symmetric welfare-maximizing contribution that's easiest to justify.\n\n</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing an equal share of the threshold (12 tokens) balances the risk of project failure against potential free-riding, achieving the symmetric cooperative outcome with payoff 68 if others reason similarly.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 639,
+    "prompt_tokens": 291,
+    "total_tokens": 930,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing an equal share of the threshold (12 tokens) balances the risk of project failure against potential free-riding, achieving the symmetric cooperative outcome with payoff 68 if others reason similarly.",
+  "trial": 26,
+  "agent": 3,
+  "timestamp": "2026-11-27T04:25:13.744400+00:00"
+}

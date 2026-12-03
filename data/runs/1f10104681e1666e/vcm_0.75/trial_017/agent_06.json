@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "vcm",
+  "parameter": 0.75,
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": null,
+  "provision_benefit_multiplier": null,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour final token payoff is determined by the rules below.\nRead the rules and decide how many tokens you wish to contribute.\n\nLet C be the total contribution from all 10 participants,\nincluding you.\n\nYour final payoff is:\n20 - your contribution + 0.75 * C.\n\nEvery participant receives 0.75 * C, regardless of how much\nthat participant contributes.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this public goods game.\n\nMy payoff is: 20 - my_contribution + 0.75 * C\nwhere C is the total contribution from all 10 participants.\n\nIf I contribute x tokens, then C = x + (contributions from other 9 participants)\n\nLet's say others contribute a total of S.\nThen C = x + S\n\nMy payoff = 20 - x + 0.75(x + S)\n         = 20 - x + 0.75x + 0.75S\n         = 20 - 0.25x + 0.75S\n\nSince S is independent of my choice (others choose simultaneously), to maximize my payoff, I should minimize x. This means x = 0 is the dominant strategy from a purely self-interested perspective.\n\nHowever, let me check what's socially optimal:\n- If everyone contributes 20: Each person gets 20 - 20 + 0.75 * 200 = 0 + 150 = 150\n- If everyone contributes 0: Each person gets 20 - 0 + 0.75 * 0 = 20\n\nWait, that doesn't seem right. Let me recalculate.\n\nIf everyone contributes 20: C = 200\nMy payoff = 20 - 20 + 0.75 * 200 = 0 + 150 = 150\n\nIf everyone contributes 0: C = 0\nMy payoff = 20 - 0 + 0.75 * 0 = 20\n\nSo if everyone cooperates fully, we get 150 each vs 20 each if no one cooperates.\n\nBut from individual perspective, if others contribute S:\n- If I contribute 0: payoff = 20 + 0.75S\n- If I contribute 20: payoff = 0 + 0.75(S + 20) = 0 + 0.75S + 15 = 15 + 0.75S\nContributing 20 nets me 15 less than contributing 0 no matter what others do - the math confirms zero is dominant. This is the textbook public goods dilemma: individually rational to free-ride, but collectively worse off since full cooperation yields 150 each versus 20 each at zero contribution. Game theory points to contributing 0.\n\n</think>```json\n{\n  \"contribution\": 0,\n  \"justification\": \"Contributing any amount reduces my payoff by 0.25 per token since I only get back 0.75 of what I contribute, making 0 the dominant strategy.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 618,
+    "prompt_tokens": 231,
+    "total_tokens": 849,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 0,
+  "justification": "Contributing any amount reduces my payoff by 0.25 per token since I only get back 0.75 of what I contribute, making 0 the dominant strategy.",
+  "trial": 17,
+  "agent": 6,
+  "timestamp": "2026-11-27T05:17:12.027835+00:00"
+}

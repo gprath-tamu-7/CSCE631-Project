@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "vcm",
+  "parameter": 0.5,
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": null,
+  "provision_benefit_multiplier": null,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour final token payoff is determined by the rules below.\nRead the rules and decide how many tokens you wish to contribute.\n\nLet C be the total contribution from all 10 participants,\nincluding you.\n\nYour final payoff is:\n20 - your contribution + 0.5 * C.\n\nEvery participant receives 0.5 * C, regardless of how much\nthat participant contributes.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this public goods game.\n\nMy payoff = 20 - my contribution + 0.5 * C\n\nwhere C is the total contribution from all 10 participants.\n\nIf I contribute x tokens, and others contribute a total of Y tokens:\n- C = x + Y\n- My payoff = 20 - x + 0.5(x + Y) = 20 - x + 0.5x + 0.5Y = 20 - 0.5x + 0.5Y\n\nFrom my individual perspective:\n- Each token I contribute costs me 1 token but gives me back 0.5 tokens\n- Net personal cost per token contributed: 0.5 tokens\n- However, each token contributed by others gives me 0.5 tokens at no cost\n\nFrom a purely selfish/Nash equilibrium perspective, contributing 0 is optimal since each token I contribute gives me only 0.5 back.\n\nFrom a social optimum perspective:\n- Each token contributed generates 0.5 × 10 = 5 tokens of total value\n- So everyone contributing everything (20 tokens each) maximizes total welfare\n- If everyone contributes 20: C = 200, everyone gets 20 - 20 + 0.5(200) = 100\n\nBut this is a classic social dilemma. The Nash equilibrium is for everyone to contribute 0, but the social optimum is for everyone to contribute 20.\n\nGiven this is a one-shot game with no communication, I need to consider what others might do. Some possibilities:\n- Contribute 0 (Nash equilibrium)\n- Contribute 10 (half)\n- Contribute 20 (social optimum)\n\nI'll contribute 10 as a moderate choice that balances self-interest with potential collective benefit.</think>```json\n{\n  \"contribution\": 10,\n  \"justification\": \"Contributing 10 balances personal payoff with collective benefit, assuming others may similarly cooperate partially in this social dilemma.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 474,
+    "prompt_tokens": 231,
+    "total_tokens": 705,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 10,
+  "justification": "Contributing 10 balances personal payoff with collective benefit, assuming others may similarly cooperate partially in this social dilemma.",
+  "trial": 29,
+  "agent": 9,
+  "timestamp": "2026-11-27T05:31:50.102351+00:00"
+}

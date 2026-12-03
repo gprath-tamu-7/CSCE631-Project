@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-11-03T00:39:12.851794+00:00",
+  "exception_type": "ValueError",
+  "game_type": "provision",
+  "parameter": "refund_rebate",
+  "trial": 10,
+  "agent": 1
+}

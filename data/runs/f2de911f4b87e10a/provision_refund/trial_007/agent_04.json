@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund",
+  "num_agents": 4,
+  "endowment": 20,
+  "funding_threshold": 48,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 4 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 4 participants,\nincluding you. The funding threshold is 48 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 48, the project is funded. Every participant receives a benefit of 24 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 24.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this game theory problem.\n\nKey facts:\n- 4 participants, each with 20 tokens\n- Threshold: 48 tokens total\n- If threshold not met: I get my 20 tokens back\n- If threshold met: I get 20 - my_contribution + 24 = 44 - my_contribution\n\nMy payoff if project funded: 44 - my_contribution\nMy payoff if project not funded: 20\n\nSo if the project is funded, I want to contribute as little as possible while still reaching the threshold.\n\nThis is a coordination game with a threshold public goods problem.\n\nLet me think about the Nash equilibria and rational play:\n\n1. If I contribute 0 and others contribute 48+, I get 44 (best case if funded)\n2. If everyone contributes 12, we get exactly 48, and each gets 44-12=32\n3. If I contribute 20 and others contribute 28+, I get 44-20=24\n\nThe dominant strategy reasoning:\n- If others contribute < 48, and I can't reach 48 alone (max I can add is 20), then contributing 0 is best (get 20 back)\n- If others contribute ≥ 48, project succeeds without me, so contributing 0 gives me 44\n- If others contribute between 28 and 47, my contribution could make the difference\n\nThe critical range is when others contribute 28-47 tokens. If they contribute:\n- 28-47: I could contribute (48-their_total) to (20) to fund it\n- If they contribute 28, I'd need to contribute 20 to reach 48, getting payoff of 24\n- If they contribute 47, I'd need to contribute 1 to reach 48, getting payoff of 43\n\nExpected behavior: This is similar to a volunteer's dilemma. Everyone wants others to contribute. But if everyone thinks this way, we get 0 and miss out on the surplus (4×24 - 48 = 96 - 48 = 48 tokens of surplus).\nThe equal split of 12 tokens per person creates a natural focal point—it funds the project and nets everyone 32 tokens, a 12-token gain. Yet the free-rider temptation is strong; if I can get others to fund it while I contribute nothing, I pocket 44. The catch is that if everyone reasons this way, we all end up with just 20. In a one-shot game without communication, I face a tension between the security of contributing my fair share and the risk that others won't reciprocate. Contributing 12 seems like the most defensible approach, though slightly underbidding might also work if I believe others will meet the threshold.</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing 12 (my equal share of the 48 threshold) balances the risk of coordination failure against the potential for others to free-ride, aiming for the focal point where all participants contribute equally.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 747,
+    "prompt_tokens": 257,
+    "total_tokens": 1004,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing 12 (my equal share of the 48 threshold) balances the risk of coordination failure against the potential for others to free-ride, aiming for the focal point where all participants contribute equally.",
+  "trial": 7,
+  "agent": 4,
+  "timestamp": "2026-11-03T00:35:11.152474+00:00"
+}

@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "retained",
+  "num_agents": 4,
+  "endowment": 20,
+  "funding_threshold": 48,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 4 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 4 participants,\nincluding you. The funding threshold is 48 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is not returned. Your final payoff is 20 - your contribution.\n\nIf C reaches or exceeds 48, the project is funded. Every participant receives a benefit of 24 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 24.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this public goods game with a threshold.\n\nKey facts:\n- 4 participants, each has 20 tokens\n- Threshold: 48 tokens total needed\n- If threshold met: everyone gets 24 tokens benefit\n- My payoff if funded: 20 - my_contribution + 24 = 44 - my_contribution\n- My payoff if not funded: 20 - my_contribution\n\nAnalysis:\n- If the project is funded, I want to contribute as little as possible (ideally 0) to get payoff of 44\n- If others contribute enough (48+), I should contribute 0\n- But if everyone thinks this way, no one contributes and we all get 20\n\nWhat's the equilibrium?\n- Average needed per person: 48/4 = 12 tokens\n- If I believe others will contribute around 12 each (36 total), I need to contribute 12 to reach threshold\n- My payoff if I contribute 12 and threshold is met: 44 - 12 = 32\n- My payoff if I contribute 0 and threshold is not met: 20\n\nIf others contribute 36 total:\n- If I contribute 12: threshold met (48), I get 44-12 = 32\n- If I contribute 0: threshold not met, I get 20\n\nSo contributing 12 gives me 32 vs 20, which is better.\n\nBut what if others are also strategic?\n- There are multiple equilibria in this game\n- One focal point is equal contribution: 12 each\n- Contributing 12 is a \"fair share\" and reasonable\n\nIf I contribute less than 12, say 8:\n- Need others to contribute 40 total (average 13.33 each)\n- Risky - they might not\n\nIf I contribute more than 12, say 16:\n- Others only need to contribute 32 total (10.67 each)\n- I get 44-16 = 28 (worse for me)\n- Equal splitting at 12 tokens each seems like the natural coordination point—it balances individual incentives with collective success and treats everyone fairly.</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing my equal share (48/4=12) gives the best chance of reaching the threshold while maximizing my payoff if others do the same.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 550,
+    "prompt_tokens": 261,
+    "total_tokens": 811,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing my equal share (48/4=12) gives the best chance of reaching the threshold while maximizing my payoff if others do the same.",
+  "trial": 48,
+  "agent": 3,
+  "timestamp": "2026-11-03T01:25:11.681285+00:00"
+}

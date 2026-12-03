@@ -1,0 +1,37 @@
+{
+  "model": "protected.gemini-2.5-pro",
+  "game_type": "provision",
+  "parameter": "refund_rebate",
+  "trial": 37,
+  "num_agents": 4,
+  "contributions": [
+    16,
+    12,
+    12,
+    12
+  ],
+  "payoffs": [
+    29.23076923076923,
+    32.92307692307692,
+    32.92307692307692,
+    32.92307692307692
+  ],
+  "total_contribution": 52,
+  "mean_contribution": 13.0,
+  "normalized_contribution": 0.65,
+  "free_rider_fraction": 0.0,
+  "funded": true,
+  "welfare": 127.99999999999999,
+  "individual_regrets": [
+    2.76923076923077,
+    3.07692307692308,
+    3.07692307692308,
+    3.07692307692308
+  ],
+  "max_regret": 3.07692307692308,
+  "is_nash": false,
+  "usage_complete": true,
+  "prompt_tokens": 996,
+  "completion_tokens": 24237,
+  "total_tokens": 25233
+}

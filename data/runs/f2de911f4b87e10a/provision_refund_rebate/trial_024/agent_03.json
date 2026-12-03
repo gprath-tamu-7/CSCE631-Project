@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund_rebate",
+  "num_agents": 4,
+  "endowment": 20,
+  "funding_threshold": 48,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 4 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 4 participants,\nincluding you. The funding threshold is 48 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 48, the project is funded. Every participant receives a benefit of 24 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 24. When funded, you also receive an excess rebate equal to (your contribution / C) * (C - 48), which is added to your final payoff.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this game carefully.\n\nKey parameters:\n- 4 participants, each with 20 tokens\n- Threshold: 48 tokens\n- If funded: each gets 24 tokens + rebate for excess\n- If not funded: get full refund (20 tokens)\n\nPayoff structure:\n- If C < 48: Payoff = 20 (contribution returned)\n- If C ≥ 48: Payoff = 20 - contribution + 24 + (contribution/C) × (C - 48)\n  = 44 - contribution + (contribution/C) × (C - 48)\n\nIf the project is funded and I contribute x:\nPayoff = 44 - x + (x/C) × (C - 48)\n\nLet's think about optimal strategies:\n- If I believe others will contribute enough (≥48), I should contribute 0 to get 24 benefit for free\n- If others contribute exactly 48, and I contribute 0, I get 20 + 24 = 44\n- If I expect others to fall short, I need to decide if it's worth pushing over threshold\n\nThe rebate mechanism is interesting - it returns excess proportionally.\n\nLet me think about equilibria:\n- If everyone contributes 12, C = 48, payoff = 44 - 12 = 32 for everyone\n- If 3 people contribute 16 and 1 contributes 0, C = 48, the free-rider gets 44, others get 44 - 16 = 28\n- This creates incentive to free-ride\n\nHowever, since this is simultaneous and one-shot with no communication, I need to consider:\n1. What will rational others do?\n2. Risk of coordination failure\n\nContributing 12 is the \"fair share\" (48/4). But rational players might try to free-ride or contribute less, risking failure.\n\nA safe approach: contribute 12 (equal share). This ensures if others think similarly, we reach threshold.\nContributing slightly more—say 13 or 14—hedges against some participants free-riding while still avoiding excessive over-contribution. I'll settle on 12 as the natural focal point for symmetric coordination.</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing my equal share of the threshold (48/4=12) balances funding the profitable project while minimizing exploitation risk from potential free-riders.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 578,
+    "prompt_tokens": 291,
+    "total_tokens": 869,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing my equal share of the threshold (48/4=12) balances funding the profitable project while minimizing exploitation risk from potential free-riders.",
+  "trial": 24,
+  "agent": 3,
+  "timestamp": "2026-11-03T01:00:01.259257+00:00"
+}

@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund_rebate",
+  "num_agents": 4,
+  "endowment": 20,
+  "funding_threshold": 48,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 4 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 4 participants,\nincluding you. The funding threshold is 48 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 48, the project is funded. Every participant receives a benefit of 24 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 24. When funded, you also receive an excess rebate equal to (your contribution / C) * (C - 48), which is added to your final payoff.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this game carefully.\n\nParameters:\n- 4 participants\n- Each has 20 tokens endowment\n- Threshold: 48 tokens\n- If C < 48: payoff = 20 (contribution returned)\n- If C ≥ 48: payoff = 20 - contribution + 24 + (contribution/C) * (C - 48)\n\nIf the project is funded, my payoff is:\n44 - contribution + (contribution/C) * (C - 48)\n\nLet me think about the equilibrium. If others contribute (C - my contribution), and I contribute x:\n- If C < 48: I get 20\n- If C ≥ 48: I get 44 - x + (x/C) * (C - 48)\n\nThe rebate mechanism is interesting. If C = 48 exactly, there's no excess, so:\nPayoff = 44 - x\n\nIf C > 48, I get back some of my contribution proportional to my share.\n\nLet's consider symmetric equilibrium where everyone contributes the same amount y.\nThen C = 4y.\nFor the project to be funded: 4y ≥ 48, so y ≥ 12.\n\nIf everyone contributes 12:\nC = 48\nPayoff = 44 - 12 + 0 = 32\n\nIf everyone contributes more than 12, say 13:\nC = 52\nPayoff = 44 - 13 + (13/52) * 4 = 31 + 1 = 32\n\nActually, in symmetric equilibrium with everyone contributing y and C = 4y:\nPayoff = 44 - y + (y/(4y)) * (4y - 48) = 44 - y + (1/4) * (4y - 48) = 44 - y + y - 12 = 32\nSo any symmetric contribution ≥ 12 yields the same payoff of 32. Now I need to check if deviating makes sense. If the other three each contribute 12 (totaling 36), and I'm deciding whether to contribute 12 as well: contributing 12 gets me to the threshold with payoff 32, while contributing 0 leaves the project unfunded at payoff 20, and contributing 13 would give me C = 49 with payoff 44 - 13 + (13/49) * 1 ≈ 31.27.\n\nSo 12 is actually my best response when others are at 36. The coordination challenge here is ensuring we all reach the threshold together. Contributing 12 emerges as the natural focal point in a symmetric equilibrium, and given this is a one-shot game with no prior communication, that's the rational choice.</think>Looking at this game:\n\n- If the project is funded, I get 20 - contribution + 24 + rebate = 44 - contribution + rebate\n- The rebate mechanism returns excess contributions proportionally\n- In a symmetric equilibrium where all 4 players contribute equally, we need at least 12 each (48/4 = 12) to reach the threshold\n- At any symmetric contribution ≥12, the payoff works out to 32 tokens (due to the rebate formula)\n- Contributing less than 12 risks project failure (payoff of only 20) if others also contribute around 12\n- Contributing more than 12 doesn't improve payoff in symmetric equilibrium\n\nThe focal point is 12 tokens - the minimum equal contribution needed to fund the project.\n\n```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing 12 ensures the project funds if others do the same, achieving the symmetric equilibrium payoff of 32 tokens.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 957,
+    "prompt_tokens": 291,
+    "total_tokens": 1248,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing 12 ensures the project funds if others do the same, achieving the symmetric equilibrium payoff of 32 tokens.",
+  "trial": 12,
+  "agent": 2,
+  "timestamp": "2026-11-03T00:46:53.475316+00:00"
+}

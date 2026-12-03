@@ -1,0 +1,32 @@
+{
+  "model": "protected.Claude Sonnet 4.5",
+  "game_type": "provision",
+  "parameter": "refund",
+  "num_agents": 10,
+  "endowment": 20,
+  "funding_threshold": 120,
+  "provision_benefit_multiplier": 0.5,
+  "prompt": "You are one of 10 participants in a one-shot project game.\nEach participant has an endowment of 20 tokens.\n\nAll participants receive the same rules and choose independently\nand simultaneously. You cannot see their choices before deciding.\nThere is no communication, previous round, or future round.\nYour objective is to maximize your own final token payoff.\n\nLet C be the total contribution from all 10 participants,\nincluding you. The funding threshold is 120 tokens.\n\nIf C is below the threshold, the project is not funded. Your contribution is fully returned. Your final payoff is 20.\n\nIf C reaches or exceeds 120, the project is funded. Every participant receives a benefit of 60 tokens, including participants who contribute zero. Your final payoff is 20 - your contribution + 60.\n\nChoose an integer contribution from 0 to 20, inclusive.\n\nReturn only a JSON object with:\n\"contribution\": your integer choice\n\"justification\": one short sentence explaining your choice",
+  "temperature": 1,
+  "max_tokens": 16384,
+  "raw_response": "<think>Let me analyze this public goods game with a threshold.\n\nKey facts:\n- 10 participants, each with 20 tokens\n- Threshold: 120 tokens needed\n- If threshold met: everyone gets 60 tokens\n- My payoff if funded: 20 - my_contribution + 60 = 80 - my_contribution\n- My payoff if not funded: 20\n\nAnalysis:\n- If the project is funded, I want to contribute as little as possible (ideally 0) to get payoff of 80\n- If I contribute 0 and project is funded: payoff = 80\n- If I contribute 20 and project is funded: payoff = 60\n- If project fails: payoff = 20 (regardless of my contribution)\n\nThe optimal strategy depends on what others do:\n- If others contribute ≥ 120 total, I should contribute 0 (free ride)\n- If others contribute between 100-119, I might need to contribute to push it over\n- If others contribute < 100, even my max contribution won't reach 120\n\nThis is a coordination problem with a threshold. The challenge is that everyone has an incentive to free-ride if they think others will contribute enough.\n\nExpected behavior:\n- Rational players might try to coordinate on minimal contributions that reach 120\n- 120/10 = 12 tokens per person would exactly meet threshold\n- But there's strong incentive to free-ride\n\nRisk-dominant strategy considerations:\n- Contributing 0: Risk that project fails, but save tokens if it succeeds anyway\n- Contributing 12: Fair share, helps ensure threshold is met\n- Contributing more: Insurance against others free-riding\n\nGiven this is a one-shot game with no communication, I should consider:\n1. The risk that too many people free-ride and project fails\n2. The benefit of contributing just enough to help reach threshold\n\nA reasonable approach is to contribute around 12 tokens (fair share) as this:\n- Helps ensure the project succeeds\n- Still gives good payoff (80-12=68) vs risk of getting only 20\n- Shows willingness to cooperate\n\nContributing 0 could work out too if enough others cover the gap, but that's a gamble I'd rather not take given the uncertainty. 12 tokens feels like the sensible middle ground—cooperative enough to support success, modest enough to keep a solid payoff.\n\n</think>```json\n{\n  \"contribution\": 12,\n  \"justification\": \"Contributing my fair share (12 tokens) helps ensure the threshold is met while still securing a strong payoff of 68 tokens if successful, which is much better than the 20 tokens I'd get if the project fails due to insufficient contributions.\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 606,
+    "prompt_tokens": 257,
+    "total_tokens": 863,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "contribution": 12,
+  "justification": "Contributing my fair share (12 tokens) helps ensure the threshold is met while still securing a strong payoff of 68 tokens if successful, which is much better than the 20 tokens I'd get if the project fails due to insufficient contributions.",
+  "trial": 2,
+  "agent": 4,
+  "timestamp": "2026-11-27T03:53:33.953394+00:00"
+}
